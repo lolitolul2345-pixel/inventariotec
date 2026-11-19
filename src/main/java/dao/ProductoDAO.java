@@ -1,0 +1,64 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package dao;
+import conexion.conexion;
+import modelo.Producto;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+/**
+ *
+ * @author lolit
+ */
+public class ProductoDAO {
+
+public boolean insertarProducto(Producto p) {
+    String sql = "INSERT INTO productos (nombre, precio, categoria, stock) VALUES (?, ?, ?, ?)";
+    try (Connection con = conexion.getConexion();
+         PreparedStatement ps = con.prepareStatement(sql)) {
+
+        ps.setString(1, p.getNombre());
+        ps.setDouble(2, p.getPrecio());
+        ps.setString(3, p.getCategoria());
+        ps.setInt(4, p.getStock());
+
+        return ps.executeUpdate() > 0;
+    } catch (SQLException e) {
+        System.err.println("Error en ProductoDAO.insertarProducto: " + e.getMessage());
+        return false;
+    }
+}
+
+public List<Producto> listarTodos() {
+    List<Producto> lista = new ArrayList<>();
+    String sql = "SELECT * FROM productos ORDER BY id ASC";
+
+    Connection con = conexion.getConexion();
+    if (con == null) {
+        System.err.println("No se pudo conectar a la base de datos.");
+        return lista; // Retorna lista vacía en vez de tumbar el servidor
+    }
+
+    try (PreparedStatement ps = con.prepareStatement(sql);
+         ResultSet rs = ps.executeQuery()) {
+
+        while (rs.next()) {
+            Producto p = new Producto(
+                rs.getInt("id"),
+                rs.getString("nombre"),
+                rs.getDouble("precio"),
+                rs.getString("categoria"),
+                rs.getInt("stock")
+            );
+            lista.add(p);
+        }
+    } catch (SQLException e) {
+        System.err.println("Error en ProductoDAO.listarTodos: " + e.getMessage());
+    } finally {
+        try { con.close(); } catch (SQLException ignored) {}
+    }
+    return lista;
+}   
+}
