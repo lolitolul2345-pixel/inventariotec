@@ -16,19 +16,21 @@ public class ProductoDAO {
 
 public boolean insertarProducto(Producto p) {
     String sql = "INSERT INTO productos (nombre, precio, categoria, stock) VALUES (?, ?, ?, ?)";
-    try (Connection con = conexion.getConexion();
-         PreparedStatement ps = con.prepareStatement(sql)) {
-
-        ps.setString(1, p.getNombre());
-        ps.setDouble(2, p.getPrecio());
-        ps.setString(3, p.getCategoria());
-        ps.setInt(4, p.getStock());
-
-        return ps.executeUpdate() > 0;
-    } catch (SQLException e) {
-        System.err.println("Error en ProductoDAO.insertarProducto: " + e.getMessage());
-        return false;
-    }
+    Connection con = conexion.getConexion();
+        if (con == null) {
+            return false;
+        }
+    try (Connection c = con;
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, p.getNombre());
+            ps.setDouble(2, p.getPrecio());
+            ps.setString(3, p.getCategoria());
+            ps.setInt(4, p.getStock());
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.err.println("Error en ProductoDAO.insertarProducto: " + e.getMessage());
+            return false;
+        }
 }
 
 public List<Producto> listarTodos() {

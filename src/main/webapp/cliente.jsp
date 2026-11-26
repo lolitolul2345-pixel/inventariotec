@@ -8,7 +8,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta http-e    quiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <title>Catálogo de Productos - Tienda</title>
     <style>
         body { font-family: Arial, sans-serif; margin: 30px; background-color: #f9f9f9; }
@@ -31,7 +31,6 @@
         Acceso Empleados
     </a>
 </div>
-    <h2>Catálogo de Stock Disponible</h2>
 
     <table>
         <thead>
