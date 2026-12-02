@@ -15,6 +15,8 @@ private int id;
     private Timestamp fechaApartado;
     private Timestamp fechaLimite;
     private String estado;
+    private String nombreEmpleado = "admin";
+    private String passEmpleado = "1234";
 
     public Apartado() {}
 
@@ -35,4 +37,10 @@ private int id;
 
     public String getEstado() { return estado; }
     public void setEstado(String estado) { this.estado = estado; }
+    
+    public String getNombreEmpleado(){return nombreEmpleado;}
+    public void setNombreEmpleado (String nombreEmpleado) {this.nombreEmpleado = nombreEmpleado;}
+    
+    public String getPassEmpleado(){return passEmpleado;}
+    public void setPassEmpleado(String passEmpleado) {this.passEmpleado = passEmpleado;}
 }
