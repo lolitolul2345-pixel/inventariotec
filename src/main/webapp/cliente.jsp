@@ -29,6 +29,7 @@
     <h2 style="margin: 0;">Catálogo de Stock Disponible</h2>
     <a href="empleado" style="text-decoration: none; background-color: #343a40; color: white; padding: 8px 14px; border-radius: 4px; font-weight: bold; font-size: 0.9em;">
         Acceso Empleados
+        <% %>
     </a>
 </div>
 
