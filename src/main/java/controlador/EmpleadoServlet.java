@@ -15,26 +15,50 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 
 @WebServlet(name = "EmpleadoServlet", urlPatterns = {"/empleado"})
 public class EmpleadoServlet extends HttpServlet {
 
     private final ApartadoDAO apartadoDAO = new ApartadoDAO();
     private final ProductoDAO productoDAO = new ProductoDAO();
+    
+   private static final String USER_DEFAULT = "admin";
+   private static final String PASS_DEFAULT = "1234";
+
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        HttpSession session = request.getSession();
+        if(Boolean.TRUE.equals(session.getAttribute("logueado"))){
         List<Apartado> lista = apartadoDAO.listarPendientes();
         request.setAttribute("listaApartados", lista);
+        }
         request.getRequestDispatcher("empleado.jsp").forward(request, response);
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        HttpSession session = request.getSession();
         String accion = request.getParameter("accion");
 
+        if("login".equals(accion)){
+        String user = request.getParameter("usuario");
+        String pass = request.getParameter("password");
+        if(USER_DEFAULT.equals(user) && PASS_DEFAULT.equals(pass)){
+        session.setAttribute("logueado",true);
+        session.setAttribute("usuarioNombre", user); 
+        }
+        else {
+                request.setAttribute("errorLogin", "Usuario o contraseña incorrectos");
+                request.getRequestDispatcher("empleado.jsp").forward(request, response);
+                return;
+            }
+        } else if ("logout".equals(accion)) {
+            session.invalidate(); // Cierra sesión
+        }
         if ("cobrar".equals(accion)) {
             int idApartado = Integer.parseInt(request.getParameter("id_apartado"));
             int idProducto = Integer.parseInt(request.getParameter("id_producto"));
