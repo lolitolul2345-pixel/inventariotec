@@ -1,9 +1,9 @@
 <%-- 
     Document   : Cliente
-    Created on : Oct 11, 2026, 8:04:58 PM
+    Created on : Oct 11, 2026, 8:04:58 PM
     Author     : lolit
 --%>
-<%@page import="java.util.List, modelo.Producto"%>
+<%@page import="java.util.List, modelo.Producto, dao.ProductoDAO"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
@@ -26,12 +26,11 @@
 </head>
 <body>
     <div style="display: flex; justify-content: space-between; align-items: center; max-width: 850px; margin-bottom: 20px;">
-    <h2 style="margin: 0;">Catálogo de Stock Disponible</h2>
-    <a href="empleado" style="text-decoration: none; background-color: #343a40; color: white; padding: 8px 14px; border-radius: 4px; font-weight: bold; font-size: 0.9em;">
-        Acceso Empleados
-        <% %>
-    </a>
-</div>
+        <h2 style="margin: 0;">Catálogo de Stock Disponible</h2>
+        <a href="empleado" style="text-decoration: none; background-color: #343a40; color: white; padding: 8px 14px; border-radius: 4px; font-weight: bold; font-size: 0.9em;">
+            Acceso Empleados
+        </a>
+    </div>
 
     <table>
         <thead>
@@ -45,8 +44,8 @@
         </thead>
         <tbody>
             <%
-                // Recuperamos la lista de objetos Producto enviada por ProductoServlet
                 List<Producto> lista = (List<Producto>) request.getAttribute("listaProductos");
+                if (lista == null) lista = new ProductoDAO().listarTodos();
 
                 if (lista != null && !lista.isEmpty()) {
                     for (Producto p : lista) {
@@ -58,7 +57,6 @@
                 <td><%= p.getStock() %></td>
                 <td>
                     <% if (p.tieneStock()) { %>
-                        <!-- Formulario apunta al Servlet /catalogo -->
                         <form action="catalogo" method="POST" style="display:flex; gap: 6px;">
                             <input type="hidden" name="accion" value="apartar">
                             <input type="hidden" name="id_producto" value="<%= p.getId() %>">

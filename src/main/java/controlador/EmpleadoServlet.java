@@ -6,8 +6,10 @@ package controlador;
 
 import dao.ApartadoDAO;
 import dao.ProductoDAO;
+import dao.TransaccionDAO;
 import modelo.Apartado;
 import modelo.Producto;
+import modelo.Transaccion;
 import java.io.IOException;
 import java.util.List;
 import javax.servlet.ServletException;
@@ -22,18 +24,21 @@ public class EmpleadoServlet extends HttpServlet {
 
     private final ApartadoDAO apartadoDAO = new ApartadoDAO();
     private final ProductoDAO productoDAO = new ProductoDAO();
-    
-   private static final String USER_DEFAULT = "admin";
-   private static final String PASS_DEFAULT = "1234";
+    private final TransaccionDAO transaccionDAO = new TransaccionDAO();
 
+    private static final String USER_DEFAULT = "admin";
+    private static final String PASS_DEFAULT = "1234";
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         HttpSession session = request.getSession();
-        if(Boolean.TRUE.equals(session.getAttribute("logueado"))){
-        List<Apartado> lista = apartadoDAO.listarPendientes();
-        request.setAttribute("listaApartados", lista);
+        if (Boolean.TRUE.equals(session.getAttribute("logueado"))) {
+            List<Apartado> lista = apartadoDAO.listarPendientes();
+            List<Transaccion> listaTransacciones = transaccionDAO.listarTodas();
+
+            request.setAttribute("listaApartados", lista);
+            request.setAttribute("listaTransacciones", listaTransacciones);
         }
         request.getRequestDispatcher("empleado.jsp").forward(request, response);
     }
@@ -44,20 +49,19 @@ public class EmpleadoServlet extends HttpServlet {
         HttpSession session = request.getSession();
         String accion = request.getParameter("accion");
 
-        if("login".equals(accion)){
-        String user = request.getParameter("usuario");
-        String pass = request.getParameter("password");
-        if(USER_DEFAULT.equals(user) && PASS_DEFAULT.equals(pass)){
-        session.setAttribute("logueado",true);
-        session.setAttribute("usuarioNombre", user); 
-        }
-        else {
+        if ("login".equals(accion)) {
+            String user = request.getParameter("usuario");
+            String pass = request.getParameter("password");
+            if (USER_DEFAULT.equals(user) && PASS_DEFAULT.equals(pass)) {
+                session.setAttribute("logueado", true);
+                session.setAttribute("usuarioNombre", user);
+            } else {
                 request.setAttribute("errorLogin", "Usuario o contraseña incorrectos");
                 request.getRequestDispatcher("empleado.jsp").forward(request, response);
                 return;
             }
         } else if ("logout".equals(accion)) {
-            session.invalidate(); // Cierra sesión
+            session.invalidate();
         }
         if ("cobrar".equals(accion)) {
             int idApartado = Integer.parseInt(request.getParameter("id_apartado"));

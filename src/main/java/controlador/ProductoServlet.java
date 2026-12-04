@@ -7,6 +7,8 @@ package controlador;
 import dao.ApartadoDAO;
 import dao.ProductoDAO;
 import modelo.Producto;
+import dao.TransaccionDAO;
+import modelo.Transaccion;
 import java.io.IOException;
 import java.util.List;
 import javax.servlet.ServletException;
@@ -20,6 +22,7 @@ public class ProductoServlet extends HttpServlet {
 
     private final ProductoDAO productoDAO = new ProductoDAO();
     private final ApartadoDAO apartadoDAO = new ApartadoDAO();
+    private final TransaccionDAO transaccionDAO = new TransaccionDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -31,6 +34,8 @@ public class ProductoServlet extends HttpServlet {
         request.setAttribute("listaProductos", lista);
 
         // 3. Reenviar la petición a la vista cliente.jsp
+        List<Transaccion> listaTransacciones = transaccionDAO.listarTodas();
+request.setAttribute("listaTransacciones", listaTransacciones);
         request.getRequestDispatcher("cliente.jsp").forward(request, response);
     }
 

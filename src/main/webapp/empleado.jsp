@@ -3,7 +3,7 @@
     Created on : Oct 11, 2026, 8:05:08 PM
     Author     : lolit
 --%>
-<%@page import="java.util.List, modelo.Apartado"%>
+<%@page import="java.util.List, java.text.SimpleDateFormat, modelo.Apartado, modelo.Transaccion, dao.TransaccionDAO"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
@@ -138,6 +138,49 @@
             %>
             <tr>
                 <td colspan="8" style="text-align:center;">No hay apartados pendientes por cobrar.</td>
+            </tr>
+            <%
+                }
+            %>
+        </tbody>
+    </table>
+
+    <!-- EXTRA: Historial General de Transacciones -->
+    <hr style="margin: 30px 0 20px 0; border: 0; border-top: 1px solid #ddd; max-width: 950px;">
+    <h3 style="max-width: 950px;">Historial General de Transacciones</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="background-color: #007bff;">Usuario</th>
+                <th style="background-color: #007bff;">Producto</th>
+                <th style="background-color: #007bff;">Cantidad</th>
+                <th style="background-color: #007bff;">Total</th>
+                <th style="background-color: #007bff;">Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            <%
+                List<Transaccion> listaTransacciones = (List<Transaccion>) request.getAttribute("listaTransacciones");
+                if (listaTransacciones == null) listaTransacciones = new TransaccionDAO().listarTodas();
+                SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm");
+
+                if (listaTransacciones != null && !listaTransacciones.isEmpty()) {
+                    for (Transaccion t : listaTransacciones) {
+            %>
+            <tr>
+                <td><strong><%= t.getUsuario() %></strong></td>
+                <td><%= t.getNombreProducto() %></td>
+                <td><%= t.getCantidad() %></td>
+                <td>$<%= String.format(java.util.Locale.US, "%.2f", t.getTotal()) %></td>
+                <td><%= (t.getFecha() != null) ? sdf.format(t.getFecha()) : "-" %></td>
+            </tr>
+            <%
+                    }
+                } else {
+            %>
+            <tr>
+                <td colspan="5" style="text-align:center;">No hay transacciones registradas por el momento.</td>
             </tr>
             <%
                 }

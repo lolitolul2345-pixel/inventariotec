@@ -118,25 +118,35 @@ public class ApartadoDAO {
     }
     
     
-    public boolean cobrarApartado(int idApartado, int idProducto) {
+   public boolean cobrarApartado(int idApartado, int idProducto) {
         String sqlApartado = "UPDATE apartados SET estado = 'PAGADO' WHERE id = ?";
         String sqlStock = "UPDATE productos SET stock = stock - 1 WHERE id = ?";
+        String sqlTransaccion = "INSERT INTO transacciones (usuario, id_producto, cantidad, total) "
+                              + "SELECT a.nombre_cliente, a.id_producto, 1, p.precio "
+                              + "FROM apartados a "
+                              + "INNER JOIN productos p ON a.id_producto = p.id "
+                              + "WHERE a.id = ?";
 
         Connection con = null;
         try {
             con = conexion.getConexion();
             if (con == null) {
-                return false;}
-            con.setAutoCommit(false); // Transacción atómica
+                return false;
+            }
+            con.setAutoCommit(false);
 
             try (PreparedStatement ps1 = con.prepareStatement(sqlApartado);
-                 PreparedStatement ps2 = con.prepareStatement(sqlStock)) {
+                 PreparedStatement ps2 = con.prepareStatement(sqlStock);
+                 PreparedStatement ps3 = con.prepareStatement(sqlTransaccion)) {
 
                 ps1.setInt(1, idApartado);
                 ps1.executeUpdate();
 
                 ps2.setInt(1, idProducto);
                 ps2.executeUpdate();
+
+                ps3.setInt(1, idApartado);
+                ps3.executeUpdate();
 
                 con.commit();
                 return true;
