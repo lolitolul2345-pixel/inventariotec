@@ -17,7 +17,7 @@
         th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
         th { background-color: #007bff; color: white; }
         tr:nth-child(even) { background-color: #f2f2f2; }
-        .agotado { color: #dc3545; font-weight: bold; }
+        .agotado { color: #e00b20; font-weight: bold; }
         .badge { background: #6c757d; color: white; padding: 4px 8px; border-radius: 4px; font-size: 0.85em; }
         button { background-color: #28a745; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
         button:hover { background-color: #218838; }
@@ -73,7 +73,7 @@
                 } else {
             %>
             <tr>
-                <td colspan="5" style="text-align:center;">No hay productos disponibles por el momento.</td>
+                <td colspan="5" style="text-align:center;">No hay productos disponibles en este momento.</td>
             </tr>
             <%
                 }

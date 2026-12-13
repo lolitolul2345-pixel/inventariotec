@@ -1,8 +1,8 @@
+//César y Juanpa
 package modelo;
-
 import java.sql.Timestamp;
-
 public class Transaccion {
+    //Atributos
     private int id;
     private String usuario;
     private int idProducto;

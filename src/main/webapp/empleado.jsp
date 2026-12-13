@@ -136,7 +136,7 @@
                         <input type="hidden" name="accion" value="cobrar">
                         <input type="hidden" name="id_apartado" value="<%= a.getId() %>">
                         <input type="hidden" name="id_producto" value="<%= a.getProducto().getId() %>">
-                        <button class="pagar-btn" type="submit">Cobrar y Descontar</button>
+                        <button class="pagar-btn" type="submit">Cobrar y descontar</button>
                     </form>
                 </td>
             </tr>
@@ -145,7 +145,7 @@
                 } else {
             %>
             <tr>
-                <td colspan="8" style="text-align:center;">No hay apartados pendientes por cobrar.</td>
+                <td colspan="8" style="text-align:center;">No hay ningún apartado pendiente por cobrar.</td>
             </tr>
             <%
                 }
