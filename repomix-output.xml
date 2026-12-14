@@ -1,0 +1,3375 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+src/
+  .git/
+    hooks/
+      applypatch-msg.sample
+      commit-msg.sample
+      fsmonitor-watchman.sample
+      post-update.sample
+      pre-applypatch.sample
+      pre-commit.sample
+      pre-merge-commit.sample
+      pre-push.sample
+      pre-rebase.sample
+      pre-receive.sample
+      prepare-commit-msg.sample
+      push-to-checkout.sample
+      sendemail-validate.sample
+      update.sample
+    info/
+      exclude
+    config
+    description
+    HEAD
+  main/
+    .git/
+      hooks/
+        applypatch-msg.sample
+        commit-msg.sample
+        fsmonitor-watchman.sample
+        post-update.sample
+        pre-applypatch.sample
+        pre-commit.sample
+        pre-merge-commit.sample
+        pre-push.sample
+        pre-rebase.sample
+        pre-receive.sample
+        prepare-commit-msg.sample
+        push-to-checkout.sample
+        sendemail-validate.sample
+        update.sample
+      info/
+        exclude
+      logs/
+        refs/
+          heads/
+            master
+        HEAD
+      objects/
+        00/
+          77f770df55bad1aea01562a8ba6fd008ebd23f
+        10/
+          5c7025b421afd679cea52e14a606b6449d6cca
+        1c/
+          b40b09cfa877cb55af4f54e0f4817b2d0ec781
+        1e/
+          73e7db52f88e06dc0c79ec7133caec59fc62d5
+        2e/
+          11e5cf7ba40dd00249ac177d258692efe0997d
+        39/
+          8e085478d2f28927a0154eb060b2e70b5160cf
+        40/
+          8fda0edd1e1d86571b3bdc56d969057d4fcf73
+        53/
+          134cc3f95ff432a57705e91440d2bc32fd3df5
+        58/
+          4a477e111c715fa69cf17049c5692fc53e8e04
+        62/
+          7d335c19e65890971e1e4a18b674d59cf5854c
+        7b/
+          1cbde42baf0a728ee2f01580e0a1b50965809c
+        84/
+          2ade209f3258c367073fca111a0a8643ce6531
+        94/
+          278552c3bb3a9e43b3080f7ac3bf98e24e7a3e
+        9d/
+          7455739b1bce27ea36f1d5713b0cea81c66c17
+        bc/
+          f1e75a50d915ce2bcd7da2605a4950f7c32a96
+        c6/
+          3c8be567b93d92c03e196a7b2e8335a5595459
+        c9/
+          ac6fbd29ea4be4028b4b757b6a501334003d5a
+        d2/
+          e6fa95a35ebb1e65db4dfa355b29503054a1ec
+        da/
+          62aa776afa4a1c25baa3230b76839773b3b06c
+        dd/
+          3ee672a33a9c1007e5e656e84587c63bcfe78b
+        e6/
+          a162f91eccd79410e4590496767572a1012c68
+        e7/
+          9f1f8537b50484353481c4fcb9e76427aa8e08
+        f1/
+          fbfcbcf1fd0d5f06e438d1f72b547a8fa0ef5c
+        f7/
+          535193d84d083ce88b47e72c1153714dc7dbf3
+        fd/
+          2fac1fc32cda203fd8fb602dac79bba3cb0db3
+      refs/
+        heads/
+          master
+      COMMIT_EDITMSG
+      config
+      description
+      HEAD
+      index
+    java/
+      conexion/
+        conexion.java
+      controlador/
+        EmpleadoServlet.java
+        ProductoServlet.java
+      dao/
+        ApartadoDAO.java
+        ProductoDAO.java
+        TransaccionDAO.java
+      modelo/
+        Apartado.java
+        Producto.java
+        Transaccion.java
+    resources/
+      META-INF/
+        persistence.xml
+    webapp/
+      META-INF/
+        context.xml
+      WEB-INF/
+        glassfish-web.xml
+        web.xml
+      cliente.jsp
+      empleado.jsp
+.gitignore
+examen en orden aleatorio para cada.txt
+nb-configuration.xml
+nbactions.xml
+pom.xml
+README.md
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="src/.git/hooks/applypatch-msg.sample">
+#!/bin/sh
+#
+# An example hook script to check the commit log message taken by
+# applypatch from an e-mail message.
+#
+# The hook should exit with non-zero status after issuing an
+# appropriate message if it wants to stop the commit.  The hook is
+# allowed to edit the commit message file.
+#
+# To enable this hook, rename this file to "applypatch-msg".
+
+. git-sh-setup
+commitmsg="$(git rev-parse --git-path hooks/commit-msg)"
+test -x "$commitmsg" && exec "$commitmsg" ${1+"$@"}
+:
+</file>
+
+<file path="src/.git/hooks/commit-msg.sample">
+#!/bin/sh
+#
+# An example hook script to check the commit log message.
+# Called by "git commit" with one argument, the name of the file
+# that has the commit message.  The hook should exit with non-zero
+# status after issuing an appropriate message if it wants to stop the
+# commit.  The hook is allowed to edit the commit message file.
+#
+# To enable this hook, rename this file to "commit-msg".
+
+# Uncomment the below to add a Signed-off-by line to the message.
+# Doing this in a hook is a bad idea in general, but the prepare-commit-msg
+# hook is more suited to it.
+#
+# SOB=$(git var GIT_AUTHOR_IDENT | sed -n 's/^\(.*>\).*$/Signed-off-by: \1/p')
+# grep -qs "^$SOB" "$1" || echo "$SOB" >> "$1"
+
+# This example catches duplicate Signed-off-by lines.
+
+test "" = "$(grep '^Signed-off-by: ' "$1" |
+	 sort | uniq -c | sed -e '/^[ 	]*1[ 	]/d')" || {
+	echo >&2 Duplicate Signed-off-by lines.
+	exit 1
+}
+</file>
+
+<file path="src/.git/hooks/fsmonitor-watchman.sample">
+#!/usr/bin/perl
+
+use strict;
+use warnings;
+use IPC::Open2;
+
+# An example hook script to integrate Watchman
+# (https://facebook.github.io/watchman/) with git to speed up detecting
+# new and modified files.
+#
+# The hook is passed a version (currently 2) and last update token
+# formatted as a string and outputs to stdout a new update token and
+# all files that have been modified since the update token. Paths must
+# be relative to the root of the working tree and separated by a single NUL.
+#
+# To enable this hook, rename this file to "query-watchman" and set
+# 'git config core.fsmonitor .git/hooks/query-watchman'
+#
+my ($version, $last_update_token) = @ARGV;
+
+# Uncomment for debugging
+# print STDERR "$0 $version $last_update_token\n";
+
+# Check the hook interface version
+if ($version ne 2) {
+	die "Unsupported query-fsmonitor hook version '$version'.\n" .
+	    "Falling back to scanning...\n";
+}
+
+my $git_work_tree = get_working_dir();
+
+my $retry = 1;
+
+my $json_pkg;
+eval {
+	require JSON::XS;
+	$json_pkg = "JSON::XS";
+	1;
+} or do {
+	require JSON::PP;
+	$json_pkg = "JSON::PP";
+};
+
+launch_watchman();
+
+sub launch_watchman {
+	my $o = watchman_query();
+	if (is_work_tree_watched($o)) {
+		output_result($o->{clock}, @{$o->{files}});
+	}
+}
+
+sub output_result {
+	my ($clockid, @files) = @_;
+
+	# Uncomment for debugging watchman output
+	# open (my $fh, ">", ".git/watchman-output.out");
+	# binmode $fh, ":utf8";
+	# print $fh "$clockid\n@files\n";
+	# close $fh;
+
+	binmode STDOUT, ":utf8";
+	print $clockid;
+	print "\0";
+	local $, = "\0";
+	print @files;
+}
+
+sub watchman_clock {
+	my $response = qx/watchman clock "$git_work_tree"/;
+	die "Failed to get clock id on '$git_work_tree'.\n" .
+		"Falling back to scanning...\n" if $? != 0;
+
+	return $json_pkg->new->utf8->decode($response);
+}
+
+sub watchman_query {
+	my $pid = open2(\*CHLD_OUT, \*CHLD_IN, 'watchman -j --no-pretty')
+	or die "open2() failed: $!\n" .
+	"Falling back to scanning...\n";
+
+	# In the query expression below we're asking for names of files that
+	# changed since $last_update_token but not from the .git folder.
+	#
+	# To accomplish this, we're using the "since" generator to use the
+	# recency index to select candidate nodes and "fields" to limit the
+	# output to file names only. Then we're using the "expression" term to
+	# further constrain the results.
+	my $last_update_line = "";
+	if (substr($last_update_token, 0, 1) eq "c") {
+		$last_update_token = "\"$last_update_token\"";
+		$last_update_line = qq[\n"since": $last_update_token,];
+	}
+	my $query = <<"	END";
+		["query", "$git_work_tree", {$last_update_line
+			"fields": ["name"],
+			"expression": ["not", ["dirname", ".git"]]
+		}]
+	END
+
+	# Uncomment for debugging the watchman query
+	# open (my $fh, ">", ".git/watchman-query.json");
+	# print $fh $query;
+	# close $fh;
+
+	print CHLD_IN $query;
+	close CHLD_IN;
+	my $response = do {local $/; <CHLD_OUT>};
+
+	# Uncomment for debugging the watch response
+	# open ($fh, ">", ".git/watchman-response.json");
+	# print $fh $response;
+	# close $fh;
+
+	die "Watchman: command returned no output.\n" .
+	"Falling back to scanning...\n" if $response eq "";
+	die "Watchman: command returned invalid output: $response\n" .
+	"Falling back to scanning...\n" unless $response =~ /^\{/;
+
+	return $json_pkg->new->utf8->decode($response);
+}
+
+sub is_work_tree_watched {
+	my ($output) = @_;
+	my $error = $output->{error};
+	if ($retry > 0 and $error and $error =~ m/unable to resolve root .* directory (.*) is not watched/) {
+		$retry--;
+		my $response = qx/watchman watch "$git_work_tree"/;
+		die "Failed to make watchman watch '$git_work_tree'.\n" .
+		    "Falling back to scanning...\n" if $? != 0;
+		$output = $json_pkg->new->utf8->decode($response);
+		$error = $output->{error};
+		die "Watchman: $error.\n" .
+		"Falling back to scanning...\n" if $error;
+
+		# Uncomment for debugging watchman output
+		# open (my $fh, ">", ".git/watchman-output.out");
+		# close $fh;
+
+		# Watchman will always return all files on the first query so
+		# return the fast "everything is dirty" flag to git and do the
+		# Watchman query just to get it over with now so we won't pay
+		# the cost in git to look up each individual file.
+		my $o = watchman_clock();
+		$error = $output->{error};
+
+		die "Watchman: $error.\n" .
+		"Falling back to scanning...\n" if $error;
+
+		output_result($o->{clock}, ("/"));
+		$last_update_token = $o->{clock};
+
+		eval { launch_watchman() };
+		return 0;
+	}
+
+	die "Watchman: $error.\n" .
+	"Falling back to scanning...\n" if $error;
+
+	return 1;
+}
+
+sub get_working_dir {
+	my $working_dir;
+	if ($^O =~ 'msys' || $^O =~ 'cygwin') {
+		$working_dir = Win32::GetCwd();
+		$working_dir =~ tr/\\/\//;
+	} else {
+		require Cwd;
+		$working_dir = Cwd::cwd();
+	}
+
+	return $working_dir;
+}
+</file>
+
+<file path="src/.git/hooks/post-update.sample">
+#!/bin/sh
+#
+# An example hook script to prepare a packed repository for use over
+# dumb transports.
+#
+# To enable this hook, rename this file to "post-update".
+
+exec git update-server-info
+</file>
+
+<file path="src/.git/hooks/pre-applypatch.sample">
+#!/bin/sh
+#
+# An example hook script to verify what is about to be committed
+# by applypatch from an e-mail message.
+#
+# The hook should exit with non-zero status after issuing an
+# appropriate message if it wants to stop the commit.
+#
+# To enable this hook, rename this file to "pre-applypatch".
+
+. git-sh-setup
+precommit="$(git rev-parse --git-path hooks/pre-commit)"
+test -x "$precommit" && exec "$precommit" ${1+"$@"}
+:
+</file>
+
+<file path="src/.git/hooks/pre-commit.sample">
+#!/bin/sh
+#
+# An example hook script to verify what is about to be committed.
+# Called by "git commit" with no arguments.  The hook should
+# exit with non-zero status after issuing an appropriate message if
+# it wants to stop the commit.
+#
+# To enable this hook, rename this file to "pre-commit".
+
+if git rev-parse --verify HEAD >/dev/null 2>&1
+then
+	against=HEAD
+else
+	# Initial commit: diff against an empty tree object
+	against=$(git hash-object -t tree /dev/null)
+fi
+
+# If you want to allow non-ASCII filenames set this variable to true.
+allownonascii=$(git config --type=bool hooks.allownonascii)
+
+# Redirect output to stderr.
+exec 1>&2
+
+# Cross platform projects tend to avoid non-ASCII filenames; prevent
+# them from being added to the repository. We exploit the fact that the
+# printable range starts at the space character and ends with tilde.
+if [ "$allownonascii" != "true" ] &&
+	# Note that the use of brackets around a tr range is ok here, (it's
+	# even required, for portability to Solaris 10's /usr/bin/tr), since
+	# the square bracket bytes happen to fall in the designated range.
+	test $(git diff-index --cached --name-only --diff-filter=A -z $against |
+	  LC_ALL=C tr -d '[ -~]\0' | wc -c) != 0
+then
+	cat <<\EOF
+Error: Attempt to add a non-ASCII file name.
+
+This can cause problems if you want to work with people on other platforms.
+
+To be portable it is advisable to rename the file.
+
+If you know what you are doing you can disable this check using:
+
+  git config hooks.allownonascii true
+EOF
+	exit 1
+fi
+
+# If there are whitespace errors, print the offending file names and fail.
+exec git diff-index --check --cached $against --
+</file>
+
+<file path="src/.git/hooks/pre-merge-commit.sample">
+#!/bin/sh
+#
+# An example hook script to verify what is about to be committed.
+# Called by "git merge" with no arguments.  The hook should
+# exit with non-zero status after issuing an appropriate message to
+# stderr if it wants to stop the merge commit.
+#
+# To enable this hook, rename this file to "pre-merge-commit".
+
+. git-sh-setup
+test -x "$GIT_DIR/hooks/pre-commit" &&
+        exec "$GIT_DIR/hooks/pre-commit"
+:
+</file>
+
+<file path="src/.git/hooks/pre-push.sample">
+#!/bin/sh
+
+# An example hook script to verify what is about to be pushed.  Called by "git
+# push" after it has checked the remote status, but before anything has been
+# pushed.  If this script exits with a non-zero status nothing will be pushed.
+#
+# This hook is called with the following parameters:
+#
+# $1 -- Name of the remote to which the push is being done
+# $2 -- URL to which the push is being done
+#
+# If pushing without using a named remote those arguments will be equal.
+#
+# Information about the commits which are being pushed is supplied as lines to
+# the standard input in the form:
+#
+#   <local ref> <local oid> <remote ref> <remote oid>
+#
+# This sample shows how to prevent push of commits where the log message starts
+# with "WIP" (work in progress).
+
+remote="$1"
+url="$2"
+
+zero=$(git hash-object --stdin </dev/null | tr '[0-9a-f]' '0')
+
+while read local_ref local_oid remote_ref remote_oid
+do
+	if test "$local_oid" = "$zero"
+	then
+		# Handle delete
+		:
+	else
+		if test "$remote_oid" = "$zero"
+		then
+			# New branch, examine all commits
+			range="$local_oid"
+		else
+			# Update to existing branch, examine new commits
+			range="$remote_oid..$local_oid"
+		fi
+
+		# Check for WIP commit
+		commit=$(git rev-list -n 1 --grep '^WIP' "$range")
+		if test -n "$commit"
+		then
+			echo >&2 "Found WIP commit in $local_ref, not pushing"
+			exit 1
+		fi
+	fi
+done
+
+exit 0
+</file>
+
+<file path="src/.git/hooks/pre-rebase.sample">
+#!/bin/sh
+#
+# Copyright (c) 2006, 2008 Junio C Hamano
+#
+# The "pre-rebase" hook is run just before "git rebase" starts doing
+# its job, and can prevent the command from running by exiting with
+# non-zero status.
+#
+# The hook is called with the following parameters:
+#
+# $1 -- the upstream the series was forked from.
+# $2 -- the branch being rebased (or empty when rebasing the current branch).
+#
+# This sample shows how to prevent topic branches that are already
+# merged to 'next' branch from getting rebased, because allowing it
+# would result in rebasing already published history.
+
+publish=next
+basebranch="$1"
+if test "$#" = 2
+then
+	topic="refs/heads/$2"
+else
+	topic=`git symbolic-ref HEAD` ||
+	exit 0 ;# we do not interrupt rebasing detached HEAD
+fi
+
+case "$topic" in
+refs/heads/??/*)
+	;;
+*)
+	exit 0 ;# we do not interrupt others.
+	;;
+esac
+
+# Now we are dealing with a topic branch being rebased
+# on top of master.  Is it OK to rebase it?
+
+# Does the topic really exist?
+git show-ref -q "$topic" || {
+	echo >&2 "No such branch $topic"
+	exit 1
+}
+
+# Is topic fully merged to master?
+not_in_master=`git rev-list --pretty=oneline ^master "$topic"`
+if test -z "$not_in_master"
+then
+	echo >&2 "$topic is fully merged to master; better remove it."
+	exit 1 ;# we could allow it, but there is no point.
+fi
+
+# Is topic ever merged to next?  If so you should not be rebasing it.
+only_next_1=`git rev-list ^master "^$topic" ${publish} | sort`
+only_next_2=`git rev-list ^master           ${publish} | sort`
+if test "$only_next_1" = "$only_next_2"
+then
+	not_in_topic=`git rev-list "^$topic" master`
+	if test -z "$not_in_topic"
+	then
+		echo >&2 "$topic is already up to date with master"
+		exit 1 ;# we could allow it, but there is no point.
+	else
+		exit 0
+	fi
+else
+	not_in_next=`git rev-list --pretty=oneline ^${publish} "$topic"`
+	/usr/bin/perl -e '
+		my $topic = $ARGV[0];
+		my $msg = "* $topic has commits already merged to public branch:\n";
+		my (%not_in_next) = map {
+			/^([0-9a-f]+) /;
+			($1 => 1);
+		} split(/\n/, $ARGV[1]);
+		for my $elem (map {
+				/^([0-9a-f]+) (.*)$/;
+				[$1 => $2];
+			} split(/\n/, $ARGV[2])) {
+			if (!exists $not_in_next{$elem->[0]}) {
+				if ($msg) {
+					print STDERR $msg;
+					undef $msg;
+				}
+				print STDERR " $elem->[1]\n";
+			}
+		}
+	' "$topic" "$not_in_next" "$not_in_master"
+	exit 1
+fi
+
+<<\DOC_END
+
+This sample hook safeguards topic branches that have been
+published from being rewound.
+
+The workflow assumed here is:
+
+ * Once a topic branch forks from "master", "master" is never
+   merged into it again (either directly or indirectly).
+
+ * Once a topic branch is fully cooked and merged into "master",
+   it is deleted.  If you need to build on top of it to correct
+   earlier mistakes, a new topic branch is created by forking at
+   the tip of the "master".  This is not strictly necessary, but
+   it makes it easier to keep your history simple.
+
+ * Whenever you need to test or publish your changes to topic
+   branches, merge them into "next" branch.
+
+The script, being an example, hardcodes the publish branch name
+to be "next", but it is trivial to make it configurable via
+$GIT_DIR/config mechanism.
+
+With this workflow, you would want to know:
+
+(1) ... if a topic branch has ever been merged to "next".  Young
+    topic branches can have stupid mistakes you would rather
+    clean up before publishing, and things that have not been
+    merged into other branches can be easily rebased without
+    affecting other people.  But once it is published, you would
+    not want to rewind it.
+
+(2) ... if a topic branch has been fully merged to "master".
+    Then you can delete it.  More importantly, you should not
+    build on top of it -- other people may already want to
+    change things related to the topic as patches against your
+    "master", so if you need further changes, it is better to
+    fork the topic (perhaps with the same name) afresh from the
+    tip of "master".
+
+Let's look at this example:
+
+		   o---o---o---o---o---o---o---o---o---o "next"
+		  /       /           /           /
+		 /   a---a---b A     /           /
+		/   /               /           /
+	       /   /   c---c---c---c B         /
+	      /   /   /             \         /
+	     /   /   /   b---b C     \       /
+	    /   /   /   /             \     /
+    ---o---o---o---o---o---o---o---o---o---o---o "master"
+
+
+A, B and C are topic branches.
+
+ * A has one fix since it was merged up to "next".
+
+ * B has finished.  It has been fully merged up to "master" and "next",
+   and is ready to be deleted.
+
+ * C has not merged to "next" at all.
+
+We would want to allow C to be rebased, refuse A, and encourage
+B to be deleted.
+
+To compute (1):
+
+	git rev-list ^master ^topic next
+	git rev-list ^master        next
+
+	if these match, topic has not merged in next at all.
+
+To compute (2):
+
+	git rev-list master..topic
+
+	if this is empty, it is fully merged to "master".
+
+DOC_END
+</file>
+
+<file path="src/.git/hooks/pre-receive.sample">
+#!/bin/sh
+#
+# An example hook script to make use of push options.
+# The example simply echoes all push options that start with 'echoback='
+# and rejects all pushes when the "reject" push option is used.
+#
+# To enable this hook, rename this file to "pre-receive".
+
+if test -n "$GIT_PUSH_OPTION_COUNT"
+then
+	i=0
+	while test "$i" -lt "$GIT_PUSH_OPTION_COUNT"
+	do
+		eval "value=\$GIT_PUSH_OPTION_$i"
+		case "$value" in
+		echoback=*)
+			echo "echo from the pre-receive-hook: ${value#*=}" >&2
+			;;
+		reject)
+			exit 1
+		esac
+		i=$((i + 1))
+	done
+fi
+</file>
+
+<file path="src/.git/hooks/prepare-commit-msg.sample">
+#!/bin/sh
+#
+# An example hook script to prepare the commit log message.
+# Called by "git commit" with the name of the file that has the
+# commit message, followed by the description of the commit
+# message's source.  The hook's purpose is to edit the commit
+# message file.  If the hook fails with a non-zero status,
+# the commit is aborted.
+#
+# To enable this hook, rename this file to "prepare-commit-msg".
+
+# This hook includes three examples. The first one removes the
+# "# Please enter the commit message..." help message.
+#
+# The second includes the output of "git diff --name-status -r"
+# into the message, just before the "git status" output.  It is
+# commented because it doesn't cope with --amend or with squashed
+# commits.
+#
+# The third example adds a Signed-off-by line to the message, that can
+# still be edited.  This is rarely a good idea.
+
+COMMIT_MSG_FILE=$1
+COMMIT_SOURCE=$2
+SHA1=$3
+
+/usr/bin/perl -i.bak -ne 'print unless(m/^. Please enter the commit message/..m/^#$/)' "$COMMIT_MSG_FILE"
+
+# case "$COMMIT_SOURCE,$SHA1" in
+#  ,|template,)
+#    /usr/bin/perl -i.bak -pe '
+#       print "\n" . `git diff --cached --name-status -r`
+# 	 if /^#/ && $first++ == 0' "$COMMIT_MSG_FILE" ;;
+#  *) ;;
+# esac
+
+# SOB=$(git var GIT_COMMITTER_IDENT | sed -n 's/^\(.*>\).*$/Signed-off-by: \1/p')
+# git interpret-trailers --in-place --trailer "$SOB" "$COMMIT_MSG_FILE"
+# if test -z "$COMMIT_SOURCE"
+# then
+#   /usr/bin/perl -i.bak -pe 'print "\n" if !$first_line++' "$COMMIT_MSG_FILE"
+# fi
+</file>
+
+<file path="src/.git/hooks/push-to-checkout.sample">
+#!/bin/sh
+
+# An example hook script to update a checked-out tree on a git push.
+#
+# This hook is invoked by git-receive-pack(1) when it reacts to git
+# push and updates reference(s) in its repository, and when the push
+# tries to update the branch that is currently checked out and the
+# receive.denyCurrentBranch configuration variable is set to
+# updateInstead.
+#
+# By default, such a push is refused if the working tree and the index
+# of the remote repository has any difference from the currently
+# checked out commit; when both the working tree and the index match
+# the current commit, they are updated to match the newly pushed tip
+# of the branch. This hook is to be used to override the default
+# behaviour; however the code below reimplements the default behaviour
+# as a starting point for convenient modification.
+#
+# The hook receives the commit with which the tip of the current
+# branch is going to be updated:
+commit=$1
+
+# It can exit with a non-zero status to refuse the push (when it does
+# so, it must not modify the index or the working tree).
+die () {
+	echo >&2 "$*"
+	exit 1
+}
+
+# Or it can make any necessary changes to the working tree and to the
+# index to bring them to the desired state when the tip of the current
+# branch is updated to the new commit, and exit with a zero status.
+#
+# For example, the hook can simply run git read-tree -u -m HEAD "$1"
+# in order to emulate git fetch that is run in the reverse direction
+# with git push, as the two-tree form of git read-tree -u -m is
+# essentially the same as git switch or git checkout that switches
+# branches while keeping the local changes in the working tree that do
+# not interfere with the difference between the branches.
+
+# The below is a more-or-less exact translation to shell of the C code
+# for the default behaviour for git's push-to-checkout hook defined in
+# the push_to_deploy() function in builtin/receive-pack.c.
+#
+# Note that the hook will be executed from the repository directory,
+# not from the working tree, so if you want to perform operations on
+# the working tree, you will have to adapt your code accordingly, e.g.
+# by adding "cd .." or using relative paths.
+
+if ! git update-index -q --ignore-submodules --refresh
+then
+	die "Up-to-date check failed"
+fi
+
+if ! git diff-files --quiet --ignore-submodules --
+then
+	die "Working directory has unstaged changes"
+fi
+
+# This is a rough translation of:
+#
+#   head_has_history() ? "HEAD" : EMPTY_TREE_SHA1_HEX
+if git cat-file -e HEAD 2>/dev/null
+then
+	head=HEAD
+else
+	head=$(git hash-object -t tree --stdin </dev/null)
+fi
+
+if ! git diff-index --quiet --cached --ignore-submodules $head --
+then
+	die "Working directory has staged changes"
+fi
+
+if ! git read-tree -u -m "$commit"
+then
+	die "Could not update working tree to new HEAD"
+fi
+</file>
+
+<file path="src/.git/hooks/sendemail-validate.sample">
+#!/bin/sh
+
+# An example hook script to validate a patch (and/or patch series) before
+# sending it via email.
+#
+# The hook should exit with non-zero status after issuing an appropriate
+# message if it wants to prevent the email(s) from being sent.
+#
+# To enable this hook, rename this file to "sendemail-validate".
+#
+# By default, it will only check that the patch(es) can be applied on top of
+# the default upstream branch without conflicts in a secondary worktree. After
+# validation (successful or not) of the last patch of a series, the worktree
+# will be deleted.
+#
+# The following config variables can be set to change the default remote and
+# remote ref that are used to apply the patches against:
+#
+#   sendemail.validateRemote (default: origin)
+#   sendemail.validateRemoteRef (default: HEAD)
+#
+# Replace the TODO placeholders with appropriate checks according to your
+# needs.
+
+validate_cover_letter () {
+	file="$1"
+	# TODO: Replace with appropriate checks (e.g. spell checking).
+	true
+}
+
+validate_patch () {
+	file="$1"
+	# Ensure that the patch applies without conflicts.
+	git am -3 "$file" || return
+	# TODO: Replace with appropriate checks for this patch
+	# (e.g. checkpatch.pl).
+	true
+}
+
+validate_series () {
+	# TODO: Replace with appropriate checks for the whole series
+	# (e.g. quick build, coding style checks, etc.).
+	true
+}
+
+# main -------------------------------------------------------------------------
+
+if test "$GIT_SENDEMAIL_FILE_COUNTER" = 1
+then
+	remote=$(git config --default origin --get sendemail.validateRemote) &&
+	ref=$(git config --default HEAD --get sendemail.validateRemoteRef) &&
+	worktree=$(mktemp --tmpdir -d sendemail-validate.XXXXXXX) &&
+	git worktree add -fd --checkout "$worktree" "refs/remotes/$remote/$ref" &&
+	git config --replace-all sendemail.validateWorktree "$worktree"
+else
+	worktree=$(git config --get sendemail.validateWorktree)
+fi || {
+	echo "sendemail-validate: error: failed to prepare worktree" >&2
+	exit 1
+}
+
+unset GIT_DIR GIT_WORK_TREE
+cd "$worktree" &&
+
+if grep -q "^diff --git " "$1"
+then
+	validate_patch "$1"
+else
+	validate_cover_letter "$1"
+fi &&
+
+if test "$GIT_SENDEMAIL_FILE_COUNTER" = "$GIT_SENDEMAIL_FILE_TOTAL"
+then
+	git config --unset-all sendemail.validateWorktree &&
+	trap 'git worktree remove -ff "$worktree"' EXIT &&
+	validate_series
+fi
+</file>
+
+<file path="src/.git/hooks/update.sample">
+#!/bin/sh
+#
+# An example hook script to block unannotated tags from entering.
+# Called by "git receive-pack" with arguments: refname sha1-old sha1-new
+#
+# To enable this hook, rename this file to "update".
+#
+# Config
+# ------
+# hooks.allowunannotated
+#   This boolean sets whether unannotated tags will be allowed into the
+#   repository.  By default they won't be.
+# hooks.allowdeletetag
+#   This boolean sets whether deleting tags will be allowed in the
+#   repository.  By default they won't be.
+# hooks.allowmodifytag
+#   This boolean sets whether a tag may be modified after creation. By default
+#   it won't be.
+# hooks.allowdeletebranch
+#   This boolean sets whether deleting branches will be allowed in the
+#   repository.  By default they won't be.
+# hooks.denycreatebranch
+#   This boolean sets whether remotely creating branches will be denied
+#   in the repository.  By default this is allowed.
+#
+
+# --- Command line
+refname="$1"
+oldrev="$2"
+newrev="$3"
+
+# --- Safety check
+if [ -z "$GIT_DIR" ]; then
+	echo "Don't run this script from the command line." >&2
+	echo " (if you want, you could supply GIT_DIR then run" >&2
+	echo "  $0 <ref> <oldrev> <newrev>)" >&2
+	exit 1
+fi
+
+if [ -z "$refname" -o -z "$oldrev" -o -z "$newrev" ]; then
+	echo "usage: $0 <ref> <oldrev> <newrev>" >&2
+	exit 1
+fi
+
+# --- Config
+allowunannotated=$(git config --type=bool hooks.allowunannotated)
+allowdeletebranch=$(git config --type=bool hooks.allowdeletebranch)
+denycreatebranch=$(git config --type=bool hooks.denycreatebranch)
+allowdeletetag=$(git config --type=bool hooks.allowdeletetag)
+allowmodifytag=$(git config --type=bool hooks.allowmodifytag)
+
+# check for no description
+projectdesc=$(sed -e '1q' "$GIT_DIR/description")
+case "$projectdesc" in
+"Unnamed repository"* | "")
+	echo "*** Project description file hasn't been set" >&2
+	exit 1
+	;;
+esac
+
+# --- Check types
+# if $newrev is 0000...0000, it's a commit to delete a ref.
+zero=$(git hash-object --stdin </dev/null | tr '[0-9a-f]' '0')
+if [ "$newrev" = "$zero" ]; then
+	newrev_type=delete
+else
+	newrev_type=$(git cat-file -t $newrev)
+fi
+
+case "$refname","$newrev_type" in
+	refs/tags/*,commit)
+		# un-annotated tag
+		short_refname=${refname##refs/tags/}
+		if [ "$allowunannotated" != "true" ]; then
+			echo "*** The un-annotated tag, $short_refname, is not allowed in this repository" >&2
+			echo "*** Use 'git tag [ -a | -s ]' for tags you want to propagate." >&2
+			exit 1
+		fi
+		;;
+	refs/tags/*,delete)
+		# delete tag
+		if [ "$allowdeletetag" != "true" ]; then
+			echo "*** Deleting a tag is not allowed in this repository" >&2
+			exit 1
+		fi
+		;;
+	refs/tags/*,tag)
+		# annotated tag
+		if [ "$allowmodifytag" != "true" ] && git rev-parse $refname > /dev/null 2>&1
+		then
+			echo "*** Tag '$refname' already exists." >&2
+			echo "*** Modifying a tag is not allowed in this repository." >&2
+			exit 1
+		fi
+		;;
+	refs/heads/*,commit)
+		# branch
+		if [ "$oldrev" = "$zero" -a "$denycreatebranch" = "true" ]; then
+			echo "*** Creating a branch is not allowed in this repository" >&2
+			exit 1
+		fi
+		;;
+	refs/heads/*,delete)
+		# delete branch
+		if [ "$allowdeletebranch" != "true" ]; then
+			echo "*** Deleting a branch is not allowed in this repository" >&2
+			exit 1
+		fi
+		;;
+	refs/remotes/*,commit)
+		# tracking branch
+		;;
+	refs/remotes/*,delete)
+		# delete tracking branch
+		if [ "$allowdeletebranch" != "true" ]; then
+			echo "*** Deleting a tracking branch is not allowed in this repository" >&2
+			exit 1
+		fi
+		;;
+	*)
+		# Anything else (is there anything else?)
+		echo "*** Update hook: unknown type of update to ref $refname of type $newrev_type" >&2
+		exit 1
+		;;
+esac
+
+# --- Finished
+exit 0
+</file>
+
+<file path="src/.git/info/exclude">
+# git ls-files --others --exclude-from=.git/info/exclude
+# Lines that start with '#' are comments.
+# For a project mostly in C, the following would be a good set of
+# exclude patterns (uncomment them if you want to use them):
+# *.[oa]
+# *~
+</file>
+
+<file path="src/.git/config">
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = false
+	logallrefupdates = true
+	symlinks = false
+	ignorecase = true
+[remote "origin"]
+	url = https://github.com/lolitolul2345-pixel/inventariotec.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
+</file>
+
+<file path="src/.git/description">
+Unnamed repository; edit this file 'description' to name the repository.
+</file>
+
+<file path="src/.git/HEAD">
+ref: refs/heads/master
+</file>
+
+<file path="src/main/.git/hooks/applypatch-msg.sample">
+#!/bin/sh
+#
+# An example hook script to check the commit log message taken by
+# applypatch from an e-mail message.
+#
+# The hook should exit with non-zero status after issuing an
+# appropriate message if it wants to stop the commit.  The hook is
+# allowed to edit the commit message file.
+#
+# To enable this hook, rename this file to "applypatch-msg".
+
+. git-sh-setup
+commitmsg="$(git rev-parse --git-path hooks/commit-msg)"
+test -x "$commitmsg" && exec "$commitmsg" ${1+"$@"}
+:
+</file>
+
+<file path="src/main/.git/hooks/commit-msg.sample">
+#!/bin/sh
+#
+# An example hook script to check the commit log message.
+# Called by "git commit" with one argument, the name of the file
+# that has the commit message.  The hook should exit with non-zero
+# status after issuing an appropriate message if it wants to stop the
+# commit.  The hook is allowed to edit the commit message file.
+#
+# To enable this hook, rename this file to "commit-msg".
+
+# Uncomment the below to add a Signed-off-by line to the message.
+# Doing this in a hook is a bad idea in general, but the prepare-commit-msg
+# hook is more suited to it.
+#
+# SOB=$(git var GIT_AUTHOR_IDENT | sed -n 's/^\(.*>\).*$/Signed-off-by: \1/p')
+# grep -qs "^$SOB" "$1" || echo "$SOB" >> "$1"
+
+# This example catches duplicate Signed-off-by lines.
+
+test "" = "$(grep '^Signed-off-by: ' "$1" |
+	 sort | uniq -c | sed -e '/^[ 	]*1[ 	]/d')" || {
+	echo >&2 Duplicate Signed-off-by lines.
+	exit 1
+}
+</file>
+
+<file path="src/main/.git/hooks/fsmonitor-watchman.sample">
+#!/usr/bin/perl
+
+use strict;
+use warnings;
+use IPC::Open2;
+
+# An example hook script to integrate Watchman
+# (https://facebook.github.io/watchman/) with git to speed up detecting
+# new and modified files.
+#
+# The hook is passed a version (currently 2) and last update token
+# formatted as a string and outputs to stdout a new update token and
+# all files that have been modified since the update token. Paths must
+# be relative to the root of the working tree and separated by a single NUL.
+#
+# To enable this hook, rename this file to "query-watchman" and set
+# 'git config core.fsmonitor .git/hooks/query-watchman'
+#
+my ($version, $last_update_token) = @ARGV;
+
+# Uncomment for debugging
+# print STDERR "$0 $version $last_update_token\n";
+
+# Check the hook interface version
+if ($version ne 2) {
+	die "Unsupported query-fsmonitor hook version '$version'.\n" .
+	    "Falling back to scanning...\n";
+}
+
+my $git_work_tree = get_working_dir();
+
+my $retry = 1;
+
+my $json_pkg;
+eval {
+	require JSON::XS;
+	$json_pkg = "JSON::XS";
+	1;
+} or do {
+	require JSON::PP;
+	$json_pkg = "JSON::PP";
+};
+
+launch_watchman();
+
+sub launch_watchman {
+	my $o = watchman_query();
+	if (is_work_tree_watched($o)) {
+		output_result($o->{clock}, @{$o->{files}});
+	}
+}
+
+sub output_result {
+	my ($clockid, @files) = @_;
+
+	# Uncomment for debugging watchman output
+	# open (my $fh, ">", ".git/watchman-output.out");
+	# binmode $fh, ":utf8";
+	# print $fh "$clockid\n@files\n";
+	# close $fh;
+
+	binmode STDOUT, ":utf8";
+	print $clockid;
+	print "\0";
+	local $, = "\0";
+	print @files;
+}
+
+sub watchman_clock {
+	my $response = qx/watchman clock "$git_work_tree"/;
+	die "Failed to get clock id on '$git_work_tree'.\n" .
+		"Falling back to scanning...\n" if $? != 0;
+
+	return $json_pkg->new->utf8->decode($response);
+}
+
+sub watchman_query {
+	my $pid = open2(\*CHLD_OUT, \*CHLD_IN, 'watchman -j --no-pretty')
+	or die "open2() failed: $!\n" .
+	"Falling back to scanning...\n";
+
+	# In the query expression below we're asking for names of files that
+	# changed since $last_update_token but not from the .git folder.
+	#
+	# To accomplish this, we're using the "since" generator to use the
+	# recency index to select candidate nodes and "fields" to limit the
+	# output to file names only. Then we're using the "expression" term to
+	# further constrain the results.
+	my $last_update_line = "";
+	if (substr($last_update_token, 0, 1) eq "c") {
+		$last_update_token = "\"$last_update_token\"";
+		$last_update_line = qq[\n"since": $last_update_token,];
+	}
+	my $query = <<"	END";
+		["query", "$git_work_tree", {$last_update_line
+			"fields": ["name"],
+			"expression": ["not", ["dirname", ".git"]]
+		}]
+	END
+
+	# Uncomment for debugging the watchman query
+	# open (my $fh, ">", ".git/watchman-query.json");
+	# print $fh $query;
+	# close $fh;
+
+	print CHLD_IN $query;
+	close CHLD_IN;
+	my $response = do {local $/; <CHLD_OUT>};
+
+	# Uncomment for debugging the watch response
+	# open ($fh, ">", ".git/watchman-response.json");
+	# print $fh $response;
+	# close $fh;
+
+	die "Watchman: command returned no output.\n" .
+	"Falling back to scanning...\n" if $response eq "";
+	die "Watchman: command returned invalid output: $response\n" .
+	"Falling back to scanning...\n" unless $response =~ /^\{/;
+
+	return $json_pkg->new->utf8->decode($response);
+}
+
+sub is_work_tree_watched {
+	my ($output) = @_;
+	my $error = $output->{error};
+	if ($retry > 0 and $error and $error =~ m/unable to resolve root .* directory (.*) is not watched/) {
+		$retry--;
+		my $response = qx/watchman watch "$git_work_tree"/;
+		die "Failed to make watchman watch '$git_work_tree'.\n" .
+		    "Falling back to scanning...\n" if $? != 0;
+		$output = $json_pkg->new->utf8->decode($response);
+		$error = $output->{error};
+		die "Watchman: $error.\n" .
+		"Falling back to scanning...\n" if $error;
+
+		# Uncomment for debugging watchman output
+		# open (my $fh, ">", ".git/watchman-output.out");
+		# close $fh;
+
+		# Watchman will always return all files on the first query so
+		# return the fast "everything is dirty" flag to git and do the
+		# Watchman query just to get it over with now so we won't pay
+		# the cost in git to look up each individual file.
+		my $o = watchman_clock();
+		$error = $output->{error};
+
+		die "Watchman: $error.\n" .
+		"Falling back to scanning...\n" if $error;
+
+		output_result($o->{clock}, ("/"));
+		$last_update_token = $o->{clock};
+
+		eval { launch_watchman() };
+		return 0;
+	}
+
+	die "Watchman: $error.\n" .
+	"Falling back to scanning...\n" if $error;
+
+	return 1;
+}
+
+sub get_working_dir {
+	my $working_dir;
+	if ($^O =~ 'msys' || $^O =~ 'cygwin') {
+		$working_dir = Win32::GetCwd();
+		$working_dir =~ tr/\\/\//;
+	} else {
+		require Cwd;
+		$working_dir = Cwd::cwd();
+	}
+
+	return $working_dir;
+}
+</file>
+
+<file path="src/main/.git/hooks/post-update.sample">
+#!/bin/sh
+#
+# An example hook script to prepare a packed repository for use over
+# dumb transports.
+#
+# To enable this hook, rename this file to "post-update".
+
+exec git update-server-info
+</file>
+
+<file path="src/main/.git/hooks/pre-applypatch.sample">
+#!/bin/sh
+#
+# An example hook script to verify what is about to be committed
+# by applypatch from an e-mail message.
+#
+# The hook should exit with non-zero status after issuing an
+# appropriate message if it wants to stop the commit.
+#
+# To enable this hook, rename this file to "pre-applypatch".
+
+. git-sh-setup
+precommit="$(git rev-parse --git-path hooks/pre-commit)"
+test -x "$precommit" && exec "$precommit" ${1+"$@"}
+:
+</file>
+
+<file path="src/main/.git/hooks/pre-commit.sample">
+#!/bin/sh
+#
+# An example hook script to verify what is about to be committed.
+# Called by "git commit" with no arguments.  The hook should
+# exit with non-zero status after issuing an appropriate message if
+# it wants to stop the commit.
+#
+# To enable this hook, rename this file to "pre-commit".
+
+if git rev-parse --verify HEAD >/dev/null 2>&1
+then
+	against=HEAD
+else
+	# Initial commit: diff against an empty tree object
+	against=$(git hash-object -t tree /dev/null)
+fi
+
+# If you want to allow non-ASCII filenames set this variable to true.
+allownonascii=$(git config --type=bool hooks.allownonascii)
+
+# Redirect output to stderr.
+exec 1>&2
+
+# Cross platform projects tend to avoid non-ASCII filenames; prevent
+# them from being added to the repository. We exploit the fact that the
+# printable range starts at the space character and ends with tilde.
+if [ "$allownonascii" != "true" ] &&
+	# Note that the use of brackets around a tr range is ok here, (it's
+	# even required, for portability to Solaris 10's /usr/bin/tr), since
+	# the square bracket bytes happen to fall in the designated range.
+	test $(git diff-index --cached --name-only --diff-filter=A -z $against |
+	  LC_ALL=C tr -d '[ -~]\0' | wc -c) != 0
+then
+	cat <<\EOF
+Error: Attempt to add a non-ASCII file name.
+
+This can cause problems if you want to work with people on other platforms.
+
+To be portable it is advisable to rename the file.
+
+If you know what you are doing you can disable this check using:
+
+  git config hooks.allownonascii true
+EOF
+	exit 1
+fi
+
+# If there are whitespace errors, print the offending file names and fail.
+exec git diff-index --check --cached $against --
+</file>
+
+<file path="src/main/.git/hooks/pre-merge-commit.sample">
+#!/bin/sh
+#
+# An example hook script to verify what is about to be committed.
+# Called by "git merge" with no arguments.  The hook should
+# exit with non-zero status after issuing an appropriate message to
+# stderr if it wants to stop the merge commit.
+#
+# To enable this hook, rename this file to "pre-merge-commit".
+
+. git-sh-setup
+test -x "$GIT_DIR/hooks/pre-commit" &&
+        exec "$GIT_DIR/hooks/pre-commit"
+:
+</file>
+
+<file path="src/main/.git/hooks/pre-push.sample">
+#!/bin/sh
+
+# An example hook script to verify what is about to be pushed.  Called by "git
+# push" after it has checked the remote status, but before anything has been
+# pushed.  If this script exits with a non-zero status nothing will be pushed.
+#
+# This hook is called with the following parameters:
+#
+# $1 -- Name of the remote to which the push is being done
+# $2 -- URL to which the push is being done
+#
+# If pushing without using a named remote those arguments will be equal.
+#
+# Information about the commits which are being pushed is supplied as lines to
+# the standard input in the form:
+#
+#   <local ref> <local oid> <remote ref> <remote oid>
+#
+# This sample shows how to prevent push of commits where the log message starts
+# with "WIP" (work in progress).
+
+remote="$1"
+url="$2"
+
+zero=$(git hash-object --stdin </dev/null | tr '[0-9a-f]' '0')
+
+while read local_ref local_oid remote_ref remote_oid
+do
+	if test "$local_oid" = "$zero"
+	then
+		# Handle delete
+		:
+	else
+		if test "$remote_oid" = "$zero"
+		then
+			# New branch, examine all commits
+			range="$local_oid"
+		else
+			# Update to existing branch, examine new commits
+			range="$remote_oid..$local_oid"
+		fi
+
+		# Check for WIP commit
+		commit=$(git rev-list -n 1 --grep '^WIP' "$range")
+		if test -n "$commit"
+		then
+			echo >&2 "Found WIP commit in $local_ref, not pushing"
+			exit 1
+		fi
+	fi
+done
+
+exit 0
+</file>
+
+<file path="src/main/.git/hooks/pre-rebase.sample">
+#!/bin/sh
+#
+# Copyright (c) 2006, 2008 Junio C Hamano
+#
+# The "pre-rebase" hook is run just before "git rebase" starts doing
+# its job, and can prevent the command from running by exiting with
+# non-zero status.
+#
+# The hook is called with the following parameters:
+#
+# $1 -- the upstream the series was forked from.
+# $2 -- the branch being rebased (or empty when rebasing the current branch).
+#
+# This sample shows how to prevent topic branches that are already
+# merged to 'next' branch from getting rebased, because allowing it
+# would result in rebasing already published history.
+
+publish=next
+basebranch="$1"
+if test "$#" = 2
+then
+	topic="refs/heads/$2"
+else
+	topic=`git symbolic-ref HEAD` ||
+	exit 0 ;# we do not interrupt rebasing detached HEAD
+fi
+
+case "$topic" in
+refs/heads/??/*)
+	;;
+*)
+	exit 0 ;# we do not interrupt others.
+	;;
+esac
+
+# Now we are dealing with a topic branch being rebased
+# on top of master.  Is it OK to rebase it?
+
+# Does the topic really exist?
+git show-ref -q "$topic" || {
+	echo >&2 "No such branch $topic"
+	exit 1
+}
+
+# Is topic fully merged to master?
+not_in_master=`git rev-list --pretty=oneline ^master "$topic"`
+if test -z "$not_in_master"
+then
+	echo >&2 "$topic is fully merged to master; better remove it."
+	exit 1 ;# we could allow it, but there is no point.
+fi
+
+# Is topic ever merged to next?  If so you should not be rebasing it.
+only_next_1=`git rev-list ^master "^$topic" ${publish} | sort`
+only_next_2=`git rev-list ^master           ${publish} | sort`
+if test "$only_next_1" = "$only_next_2"
+then
+	not_in_topic=`git rev-list "^$topic" master`
+	if test -z "$not_in_topic"
+	then
+		echo >&2 "$topic is already up to date with master"
+		exit 1 ;# we could allow it, but there is no point.
+	else
+		exit 0
+	fi
+else
+	not_in_next=`git rev-list --pretty=oneline ^${publish} "$topic"`
+	/usr/bin/perl -e '
+		my $topic = $ARGV[0];
+		my $msg = "* $topic has commits already merged to public branch:\n";
+		my (%not_in_next) = map {
+			/^([0-9a-f]+) /;
+			($1 => 1);
+		} split(/\n/, $ARGV[1]);
+		for my $elem (map {
+				/^([0-9a-f]+) (.*)$/;
+				[$1 => $2];
+			} split(/\n/, $ARGV[2])) {
+			if (!exists $not_in_next{$elem->[0]}) {
+				if ($msg) {
+					print STDERR $msg;
+					undef $msg;
+				}
+				print STDERR " $elem->[1]\n";
+			}
+		}
+	' "$topic" "$not_in_next" "$not_in_master"
+	exit 1
+fi
+
+<<\DOC_END
+
+This sample hook safeguards topic branches that have been
+published from being rewound.
+
+The workflow assumed here is:
+
+ * Once a topic branch forks from "master", "master" is never
+   merged into it again (either directly or indirectly).
+
+ * Once a topic branch is fully cooked and merged into "master",
+   it is deleted.  If you need to build on top of it to correct
+   earlier mistakes, a new topic branch is created by forking at
+   the tip of the "master".  This is not strictly necessary, but
+   it makes it easier to keep your history simple.
+
+ * Whenever you need to test or publish your changes to topic
+   branches, merge them into "next" branch.
+
+The script, being an example, hardcodes the publish branch name
+to be "next", but it is trivial to make it configurable via
+$GIT_DIR/config mechanism.
+
+With this workflow, you would want to know:
+
+(1) ... if a topic branch has ever been merged to "next".  Young
+    topic branches can have stupid mistakes you would rather
+    clean up before publishing, and things that have not been
+    merged into other branches can be easily rebased without
+    affecting other people.  But once it is published, you would
+    not want to rewind it.
+
+(2) ... if a topic branch has been fully merged to "master".
+    Then you can delete it.  More importantly, you should not
+    build on top of it -- other people may already want to
+    change things related to the topic as patches against your
+    "master", so if you need further changes, it is better to
+    fork the topic (perhaps with the same name) afresh from the
+    tip of "master".
+
+Let's look at this example:
+
+		   o---o---o---o---o---o---o---o---o---o "next"
+		  /       /           /           /
+		 /   a---a---b A     /           /
+		/   /               /           /
+	       /   /   c---c---c---c B         /
+	      /   /   /             \         /
+	     /   /   /   b---b C     \       /
+	    /   /   /   /             \     /
+    ---o---o---o---o---o---o---o---o---o---o---o "master"
+
+
+A, B and C are topic branches.
+
+ * A has one fix since it was merged up to "next".
+
+ * B has finished.  It has been fully merged up to "master" and "next",
+   and is ready to be deleted.
+
+ * C has not merged to "next" at all.
+
+We would want to allow C to be rebased, refuse A, and encourage
+B to be deleted.
+
+To compute (1):
+
+	git rev-list ^master ^topic next
+	git rev-list ^master        next
+
+	if these match, topic has not merged in next at all.
+
+To compute (2):
+
+	git rev-list master..topic
+
+	if this is empty, it is fully merged to "master".
+
+DOC_END
+</file>
+
+<file path="src/main/.git/hooks/pre-receive.sample">
+#!/bin/sh
+#
+# An example hook script to make use of push options.
+# The example simply echoes all push options that start with 'echoback='
+# and rejects all pushes when the "reject" push option is used.
+#
+# To enable this hook, rename this file to "pre-receive".
+
+if test -n "$GIT_PUSH_OPTION_COUNT"
+then
+	i=0
+	while test "$i" -lt "$GIT_PUSH_OPTION_COUNT"
+	do
+		eval "value=\$GIT_PUSH_OPTION_$i"
+		case "$value" in
+		echoback=*)
+			echo "echo from the pre-receive-hook: ${value#*=}" >&2
+			;;
+		reject)
+			exit 1
+		esac
+		i=$((i + 1))
+	done
+fi
+</file>
+
+<file path="src/main/.git/hooks/prepare-commit-msg.sample">
+#!/bin/sh
+#
+# An example hook script to prepare the commit log message.
+# Called by "git commit" with the name of the file that has the
+# commit message, followed by the description of the commit
+# message's source.  The hook's purpose is to edit the commit
+# message file.  If the hook fails with a non-zero status,
+# the commit is aborted.
+#
+# To enable this hook, rename this file to "prepare-commit-msg".
+
+# This hook includes three examples. The first one removes the
+# "# Please enter the commit message..." help message.
+#
+# The second includes the output of "git diff --name-status -r"
+# into the message, just before the "git status" output.  It is
+# commented because it doesn't cope with --amend or with squashed
+# commits.
+#
+# The third example adds a Signed-off-by line to the message, that can
+# still be edited.  This is rarely a good idea.
+
+COMMIT_MSG_FILE=$1
+COMMIT_SOURCE=$2
+SHA1=$3
+
+/usr/bin/perl -i.bak -ne 'print unless(m/^. Please enter the commit message/..m/^#$/)' "$COMMIT_MSG_FILE"
+
+# case "$COMMIT_SOURCE,$SHA1" in
+#  ,|template,)
+#    /usr/bin/perl -i.bak -pe '
+#       print "\n" . `git diff --cached --name-status -r`
+# 	 if /^#/ && $first++ == 0' "$COMMIT_MSG_FILE" ;;
+#  *) ;;
+# esac
+
+# SOB=$(git var GIT_COMMITTER_IDENT | sed -n 's/^\(.*>\).*$/Signed-off-by: \1/p')
+# git interpret-trailers --in-place --trailer "$SOB" "$COMMIT_MSG_FILE"
+# if test -z "$COMMIT_SOURCE"
+# then
+#   /usr/bin/perl -i.bak -pe 'print "\n" if !$first_line++' "$COMMIT_MSG_FILE"
+# fi
+</file>
+
+<file path="src/main/.git/hooks/push-to-checkout.sample">
+#!/bin/sh
+
+# An example hook script to update a checked-out tree on a git push.
+#
+# This hook is invoked by git-receive-pack(1) when it reacts to git
+# push and updates reference(s) in its repository, and when the push
+# tries to update the branch that is currently checked out and the
+# receive.denyCurrentBranch configuration variable is set to
+# updateInstead.
+#
+# By default, such a push is refused if the working tree and the index
+# of the remote repository has any difference from the currently
+# checked out commit; when both the working tree and the index match
+# the current commit, they are updated to match the newly pushed tip
+# of the branch. This hook is to be used to override the default
+# behaviour; however the code below reimplements the default behaviour
+# as a starting point for convenient modification.
+#
+# The hook receives the commit with which the tip of the current
+# branch is going to be updated:
+commit=$1
+
+# It can exit with a non-zero status to refuse the push (when it does
+# so, it must not modify the index or the working tree).
+die () {
+	echo >&2 "$*"
+	exit 1
+}
+
+# Or it can make any necessary changes to the working tree and to the
+# index to bring them to the desired state when the tip of the current
+# branch is updated to the new commit, and exit with a zero status.
+#
+# For example, the hook can simply run git read-tree -u -m HEAD "$1"
+# in order to emulate git fetch that is run in the reverse direction
+# with git push, as the two-tree form of git read-tree -u -m is
+# essentially the same as git switch or git checkout that switches
+# branches while keeping the local changes in the working tree that do
+# not interfere with the difference between the branches.
+
+# The below is a more-or-less exact translation to shell of the C code
+# for the default behaviour for git's push-to-checkout hook defined in
+# the push_to_deploy() function in builtin/receive-pack.c.
+#
+# Note that the hook will be executed from the repository directory,
+# not from the working tree, so if you want to perform operations on
+# the working tree, you will have to adapt your code accordingly, e.g.
+# by adding "cd .." or using relative paths.
+
+if ! git update-index -q --ignore-submodules --refresh
+then
+	die "Up-to-date check failed"
+fi
+
+if ! git diff-files --quiet --ignore-submodules --
+then
+	die "Working directory has unstaged changes"
+fi
+
+# This is a rough translation of:
+#
+#   head_has_history() ? "HEAD" : EMPTY_TREE_SHA1_HEX
+if git cat-file -e HEAD 2>/dev/null
+then
+	head=HEAD
+else
+	head=$(git hash-object -t tree --stdin </dev/null)
+fi
+
+if ! git diff-index --quiet --cached --ignore-submodules $head --
+then
+	die "Working directory has staged changes"
+fi
+
+if ! git read-tree -u -m "$commit"
+then
+	die "Could not update working tree to new HEAD"
+fi
+</file>
+
+<file path="src/main/.git/hooks/sendemail-validate.sample">
+#!/bin/sh
+
+# An example hook script to validate a patch (and/or patch series) before
+# sending it via email.
+#
+# The hook should exit with non-zero status after issuing an appropriate
+# message if it wants to prevent the email(s) from being sent.
+#
+# To enable this hook, rename this file to "sendemail-validate".
+#
+# By default, it will only check that the patch(es) can be applied on top of
+# the default upstream branch without conflicts in a secondary worktree. After
+# validation (successful or not) of the last patch of a series, the worktree
+# will be deleted.
+#
+# The following config variables can be set to change the default remote and
+# remote ref that are used to apply the patches against:
+#
+#   sendemail.validateRemote (default: origin)
+#   sendemail.validateRemoteRef (default: HEAD)
+#
+# Replace the TODO placeholders with appropriate checks according to your
+# needs.
+
+validate_cover_letter () {
+	file="$1"
+	# TODO: Replace with appropriate checks (e.g. spell checking).
+	true
+}
+
+validate_patch () {
+	file="$1"
+	# Ensure that the patch applies without conflicts.
+	git am -3 "$file" || return
+	# TODO: Replace with appropriate checks for this patch
+	# (e.g. checkpatch.pl).
+	true
+}
+
+validate_series () {
+	# TODO: Replace with appropriate checks for the whole series
+	# (e.g. quick build, coding style checks, etc.).
+	true
+}
+
+# main -------------------------------------------------------------------------
+
+if test "$GIT_SENDEMAIL_FILE_COUNTER" = 1
+then
+	remote=$(git config --default origin --get sendemail.validateRemote) &&
+	ref=$(git config --default HEAD --get sendemail.validateRemoteRef) &&
+	worktree=$(mktemp --tmpdir -d sendemail-validate.XXXXXXX) &&
+	git worktree add -fd --checkout "$worktree" "refs/remotes/$remote/$ref" &&
+	git config --replace-all sendemail.validateWorktree "$worktree"
+else
+	worktree=$(git config --get sendemail.validateWorktree)
+fi || {
+	echo "sendemail-validate: error: failed to prepare worktree" >&2
+	exit 1
+}
+
+unset GIT_DIR GIT_WORK_TREE
+cd "$worktree" &&
+
+if grep -q "^diff --git " "$1"
+then
+	validate_patch "$1"
+else
+	validate_cover_letter "$1"
+fi &&
+
+if test "$GIT_SENDEMAIL_FILE_COUNTER" = "$GIT_SENDEMAIL_FILE_TOTAL"
+then
+	git config --unset-all sendemail.validateWorktree &&
+	trap 'git worktree remove -ff "$worktree"' EXIT &&
+	validate_series
+fi
+</file>
+
+<file path="src/main/.git/hooks/update.sample">
+#!/bin/sh
+#
+# An example hook script to block unannotated tags from entering.
+# Called by "git receive-pack" with arguments: refname sha1-old sha1-new
+#
+# To enable this hook, rename this file to "update".
+#
+# Config
+# ------
+# hooks.allowunannotated
+#   This boolean sets whether unannotated tags will be allowed into the
+#   repository.  By default they won't be.
+# hooks.allowdeletetag
+#   This boolean sets whether deleting tags will be allowed in the
+#   repository.  By default they won't be.
+# hooks.allowmodifytag
+#   This boolean sets whether a tag may be modified after creation. By default
+#   it won't be.
+# hooks.allowdeletebranch
+#   This boolean sets whether deleting branches will be allowed in the
+#   repository.  By default they won't be.
+# hooks.denycreatebranch
+#   This boolean sets whether remotely creating branches will be denied
+#   in the repository.  By default this is allowed.
+#
+
+# --- Command line
+refname="$1"
+oldrev="$2"
+newrev="$3"
+
+# --- Safety check
+if [ -z "$GIT_DIR" ]; then
+	echo "Don't run this script from the command line." >&2
+	echo " (if you want, you could supply GIT_DIR then run" >&2
+	echo "  $0 <ref> <oldrev> <newrev>)" >&2
+	exit 1
+fi
+
+if [ -z "$refname" -o -z "$oldrev" -o -z "$newrev" ]; then
+	echo "usage: $0 <ref> <oldrev> <newrev>" >&2
+	exit 1
+fi
+
+# --- Config
+allowunannotated=$(git config --type=bool hooks.allowunannotated)
+allowdeletebranch=$(git config --type=bool hooks.allowdeletebranch)
+denycreatebranch=$(git config --type=bool hooks.denycreatebranch)
+allowdeletetag=$(git config --type=bool hooks.allowdeletetag)
+allowmodifytag=$(git config --type=bool hooks.allowmodifytag)
+
+# check for no description
+projectdesc=$(sed -e '1q' "$GIT_DIR/description")
+case "$projectdesc" in
+"Unnamed repository"* | "")
+	echo "*** Project description file hasn't been set" >&2
+	exit 1
+	;;
+esac
+
+# --- Check types
+# if $newrev is 0000...0000, it's a commit to delete a ref.
+zero=$(git hash-object --stdin </dev/null | tr '[0-9a-f]' '0')
+if [ "$newrev" = "$zero" ]; then
+	newrev_type=delete
+else
+	newrev_type=$(git cat-file -t $newrev)
+fi
+
+case "$refname","$newrev_type" in
+	refs/tags/*,commit)
+		# un-annotated tag
+		short_refname=${refname##refs/tags/}
+		if [ "$allowunannotated" != "true" ]; then
+			echo "*** The un-annotated tag, $short_refname, is not allowed in this repository" >&2
+			echo "*** Use 'git tag [ -a | -s ]' for tags you want to propagate." >&2
+			exit 1
+		fi
+		;;
+	refs/tags/*,delete)
+		# delete tag
+		if [ "$allowdeletetag" != "true" ]; then
+			echo "*** Deleting a tag is not allowed in this repository" >&2
+			exit 1
+		fi
+		;;
+	refs/tags/*,tag)
+		# annotated tag
+		if [ "$allowmodifytag" != "true" ] && git rev-parse $refname > /dev/null 2>&1
+		then
+			echo "*** Tag '$refname' already exists." >&2
+			echo "*** Modifying a tag is not allowed in this repository." >&2
+			exit 1
+		fi
+		;;
+	refs/heads/*,commit)
+		# branch
+		if [ "$oldrev" = "$zero" -a "$denycreatebranch" = "true" ]; then
+			echo "*** Creating a branch is not allowed in this repository" >&2
+			exit 1
+		fi
+		;;
+	refs/heads/*,delete)
+		# delete branch
+		if [ "$allowdeletebranch" != "true" ]; then
+			echo "*** Deleting a branch is not allowed in this repository" >&2
+			exit 1
+		fi
+		;;
+	refs/remotes/*,commit)
+		# tracking branch
+		;;
+	refs/remotes/*,delete)
+		# delete tracking branch
+		if [ "$allowdeletebranch" != "true" ]; then
+			echo "*** Deleting a tracking branch is not allowed in this repository" >&2
+			exit 1
+		fi
+		;;
+	*)
+		# Anything else (is there anything else?)
+		echo "*** Update hook: unknown type of update to ref $refname of type $newrev_type" >&2
+		exit 1
+		;;
+esac
+
+# --- Finished
+exit 0
+</file>
+
+<file path="src/main/.git/info/exclude">
+# git ls-files --others --exclude-from=.git/info/exclude
+# Lines that start with '#' are comments.
+# For a project mostly in C, the following would be a good set of
+# exclude patterns (uncomment them if you want to use them):
+# *.[oa]
+# *~
+</file>
+
+<file path="src/main/.git/logs/refs/heads/master">
+0000000000000000000000000000000000000000 94278552c3bb3a9e43b3080f7ac3bf98e24e7a3e lolitolul2345-pixel <lolitolul2345@gmail.com> 1796179030 -0600	commit (initial): primer commi22t
+</file>
+
+<file path="src/main/.git/logs/HEAD">
+0000000000000000000000000000000000000000 94278552c3bb3a9e43b3080f7ac3bf98e24e7a3e lolitolul2345-pixel <lolitolul2345@gmail.com> 1796179030 -0600	commit (initial): primer commi22t
+</file>
+
+<file path="src/main/.git/refs/heads/master">
+94278552c3bb3a9e43b3080f7ac3bf98e24e7a3e
+</file>
+
+<file path="src/main/.git/COMMIT_EDITMSG">
+primer commi22t
+</file>
+
+<file path="src/main/.git/config">
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = false
+	logallrefupdates = true
+	symlinks = false
+	ignorecase = true
+[remote "origin"]
+	url = https://github.com/lolitolul2345-pixel/inventariotec.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
+</file>
+
+<file path="src/main/.git/description">
+Unnamed repository; edit this file 'description' to name the repository.
+</file>
+
+<file path="src/main/.git/HEAD">
+ref: refs/heads/master
+</file>
+
+<file path="src/main/java/dao/TransaccionDAO.java">
+package dao;
+
+import conexion.conexion;
+import modelo.Transaccion;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class TransaccionDAO {
+
+    public List<Transaccion> listarTodas() {
+        List<Transaccion> lista = new ArrayList<>();
+        String sql = "SELECT t.id, t.usuario, t.id_producto, p.nombre AS nombre_producto, "
+                   + "t.cantidad, t.total, t.fecha "
+                   + "FROM transacciones t "
+                   + "INNER JOIN productos p ON t.id_producto = p.id "
+                   + "ORDER BY t.fecha DESC";
+
+        Connection con = conexion.getConexion();
+        if (con == null) {
+            System.err.println("No se pudo conectar a la base de datos en TransaccionDAO.listarTodas.");
+            return lista;
+        }
+
+        try (PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                Transaccion t = new Transaccion();
+                t.setId(rs.getInt("id"));
+                t.setUsuario(rs.getString("usuario"));
+                t.setIdProducto(rs.getInt("id_producto"));
+                t.setNombreProducto(rs.getString("nombre_producto"));
+                t.setCantidad(rs.getInt("cantidad"));
+                t.setTotal(rs.getDouble("total"));
+                t.setFecha(rs.getTimestamp("fecha"));
+                lista.add(t);
+            }
+        } catch (SQLException e) {
+            System.err.println("Error en TransaccionDAO.listarTodas: " + e.getMessage());
+        } finally {
+            try { con.close(); } catch (SQLException ignored) {}
+        }
+        return lista;
+    }
+
+    public boolean registrarTransaccion(String usuario, int idProducto, int cantidad, double total) {
+        String sql = "INSERT INTO transacciones (usuario, id_producto, cantidad, total) VALUES (?, ?, ?, ?)";
+        Connection con = conexion.getConexion();
+        if (con == null) {
+            return false;
+        }
+
+        try (Connection c = con;
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, usuario);
+            ps.setInt(2, idProducto);
+            ps.setInt(3, cantidad);
+            ps.setDouble(4, total);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.err.println("Error en TransaccionDAO.registrarTransaccion: " + e.getMessage());
+            return false;
+        }
+    }
+}
+</file>
+
+<file path="src/main/java/modelo/Transaccion.java">
+package modelo;
+
+import java.sql.Timestamp;
+
+public class Transaccion {
+    private int id;
+    private String usuario;
+    private int idProducto;
+    private String nombreProducto;
+    private int cantidad;
+    private double total;
+    private Timestamp fecha;
+
+    public Transaccion() {
+    }
+
+    public Transaccion(int id, String usuario, int idProducto, String nombreProducto, int cantidad, double total, Timestamp fecha) {
+        this.id = id;
+        this.usuario = usuario;
+        this.idProducto = idProducto;
+        this.nombreProducto = nombreProducto;
+        this.cantidad = cantidad;
+        this.total = total;
+        this.fecha = fecha;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getUsuario() {
+        return usuario;
+    }
+
+    public void setUsuario(String usuario) {
+        this.usuario = usuario;
+    }
+
+    public int getIdProducto() {
+        return idProducto;
+    }
+
+    public void setIdProducto(int idProducto) {
+        this.idProducto = idProducto;
+    }
+
+    public String getNombreProducto() {
+        return nombreProducto;
+    }
+
+    public void setNombreProducto(String nombreProducto) {
+        this.nombreProducto = nombreProducto;
+    }
+
+    public int getCantidad() {
+        return cantidad;
+    }
+
+    public void setCantidad(int cantidad) {
+        this.cantidad = cantidad;
+    }
+
+    public double getTotal() {
+        return total;
+    }
+
+    public void setTotal(double total) {
+        this.total = total;
+    }
+
+    public Timestamp getFecha() {
+        return fecha;
+    }
+
+    public void setFecha(Timestamp fecha) {
+        this.fecha = fecha;
+    }
+}
+</file>
+
+<file path="src/main/resources/META-INF/persistence.xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="2.2" xmlns="http://xmlns.jcp.org/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence http://xmlns.jcp.org/xml/ns/persistence/persistence_2_2.xsd">
+    <!-- Define Persistence Unit -->
+    <persistence-unit name="my_persistence_unit">
+        
+    </persistence-unit>
+</persistence>
+</file>
+
+<file path=".gitignore">
+target/
+.nb-gradle/
+nbproject/private/
+</file>
+
+<file path="examen en orden aleatorio para cada.txt">
+examen en orden aleatorio para cada alumno
+agregar las boletas en el menu del docente
+duracion de PDF 5 minutos
+disponibilidad de bloque de 30 minutos segun el horario
+habilitar lunes y martes dia 30 de noviembre y 1 de diciembre del 2026
+
+
+
+perro90)0102
+</file>
+
+<file path="nbactions.xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<actions>
+        <action>
+            <actionName>run</actionName>
+            <packagings>
+                <packaging>war</packaging>
+                <packaging>ear</packaging>
+                <packaging>ejb</packaging>
+            </packagings>
+            <goals>
+                <goal>package</goal>
+            </goals>
+            <properties>
+                <netbeans.deploy>true</netbeans.deploy>
+                <netbeans.deploy.clientUrlPart>/cliente.jsp</netbeans.deploy.clientUrlPart>
+            </properties>
+        </action>
+        <action>
+            <actionName>debug</actionName>
+            <packagings>
+                <packaging>war</packaging>
+                <packaging>ear</packaging>
+                <packaging>ejb</packaging>
+            </packagings>
+            <goals>
+                <goal>package</goal>
+            </goals>
+            <properties>
+                <netbeans.deploy.debugmode>true</netbeans.deploy.debugmode>
+                <netbeans.deploy>true</netbeans.deploy>
+                <netbeans.deploy.clientUrlPart>/cliente.jsp</netbeans.deploy.clientUrlPart>
+            </properties>
+        </action>
+        <action>
+            <actionName>profile</actionName>
+            <packagings>
+                <packaging>ejb</packaging>
+                <packaging>ear</packaging>
+                <packaging>war</packaging>
+            </packagings>
+            <goals>
+                <goal>package</goal>
+            </goals>
+            <properties>
+                <netbeans.deploy>true</netbeans.deploy>
+                <netbeans.deploy.profilemode>true</netbeans.deploy.profilemode>
+                <netbeans.deploy.clientUrlPart>/cliente.jsp</netbeans.deploy.clientUrlPart>
+            </properties>
+        </action>
+    </actions>
+</file>
+
+<file path="pom.xml">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.mycompany</groupId>
+    <artifactId>COMERCIALIZADORA_Y_SERVICIOS_INTEGRALES_LC</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>war</packaging>
+    <name>COMERCIALIZADORA_Y_SERVICIOS_INTEGRALES_LC-1.0-SNAPSHOT</name>
+    
+    <properties>
+        <maven.compiler.source>1.8</maven.compiler.source>
+        <maven.compiler.target>1.8</maven.compiler.target>
+        <endorsed.dir>${project.build.directory}/endorsed</endorsed.dir>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <failOnMissingWebXml>false</failOnMissingWebXml>
+        <jakartaee>8.0</jakartaee>
+    </properties>
+    
+    <dependencies>
+        <dependency>
+    <groupId>org.postgresql</groupId>
+    <artifactId>postgresql</artifactId>
+    <version>42.7.3</version>
+    </dependency>
+        <dependency>
+            <groupId>javax</groupId>
+            <artifactId>javaee-api</artifactId>
+            <version>${jakartaee}</version>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+    
+     <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.1</version>
+                <configuration>
+                    <source>1.8</source>
+                    <target>1.8</target>
+                    <compilerArguments>
+                        <endorseddirs>${endorsed.dir}</endorseddirs>
+                    </compilerArguments>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+                <configuration>
+                    <failOnMissingWebXml>false</failOnMissingWebXml>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <version>2.6</version>
+                <executions>
+                    <execution>
+                        <phase>validate</phase>
+                        <goals>
+                            <goal>copy</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${endorsed.dir}</outputDirectory>
+                            <silent>true</silent>
+                            <artifactItems>
+                                <artifactItem>
+                                    <groupId>javax</groupId>
+                                    <artifactId>javaee-api</artifactId>
+                                    <version>${jakartaee}</version>
+                                    <type>jar</type>
+                                </artifactItem>
+                            </artifactItems>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
+</file>
+
+<file path="README.md">
+# inventariotec
+</file>
+
+<file path="src/main/java/modelo/Apartado.java">
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package modelo;
+import java.sql.Timestamp;
+/**
+ *
+ * @author lolit
+ */
+public class Apartado {
+private int id;
+    private Producto producto; // Objeto Producto anidado
+    private String nombreCliente;
+    private Timestamp fechaApartado;
+    private Timestamp fechaLimite;
+    private String estado;
+    private String nombreEmpleado = "admin";
+    private String passEmpleado = "1234";
+
+    public Apartado() {}
+
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
+
+    public Producto getProducto() { return producto; }
+    public void setProducto(Producto producto) { this.producto = producto; }
+
+    public String getNombreCliente() { return nombreCliente; }
+    public void setNombreCliente(String nombreCliente) { this.nombreCliente = nombreCliente; }
+
+    public Timestamp getFechaApartado() { return fechaApartado; }
+    public void setFechaApartado(Timestamp fechaApartado) { this.fechaApartado = fechaApartado; }
+
+    public Timestamp getFechaLimite() { return fechaLimite; }
+    public void setFechaLimite(Timestamp fechaLimite) { this.fechaLimite = fechaLimite; }
+
+    public String getEstado() { return estado; }
+    public void setEstado(String estado) { this.estado = estado; }
+    
+    public String getNombreEmpleado(){return nombreEmpleado;}
+    public void setNombreEmpleado (String nombreEmpleado) {this.nombreEmpleado = nombreEmpleado;}
+    
+    public String getPassEmpleado(){return passEmpleado;}
+    public void setPassEmpleado(String passEmpleado) {this.passEmpleado = passEmpleado;}
+}
+</file>
+
+<file path="src/main/java/modelo/Producto.java">
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package modelo;
+
+/**
+ *
+ * @author lolit
+ */
+public class Producto 
+{
+ private int id;
+ private String nombre;
+ private String categoria;
+ private double precio;
+ private int stock;
+ 
+ public Producto() {}
+ 
+ public Producto(int id, String nombre, double precio,String categoria ,int stock)
+ {
+  this.id= id;
+  this.nombre= nombre;
+  this.categoria= categoria;
+  this.precio= precio;
+  this.stock= stock;
+ }
+ 
+ public int getId() {return id;}
+ public void setId(int id) {this.id= id;}
+ 
+ public String getNombre() {return nombre;}
+ public void setNombre(String nombre){this.nombre= nombre;}
+ 
+ public String getCategoria() {return categoria;}
+ public void setCategoria(String categoria) {this.categoria= categoria;}
+ 
+ public double getPrecio() {return precio;}
+ public void setPrecio(double precio) {this.precio= precio;}
+ 
+ public int getStock() {return stock;}
+ public void setStock(int stock) {this.stock= stock;}
+ 
+ public boolean tieneStock()
+ {return this.stock > 0;}
+}
+</file>
+
+<file path="src/main/webapp/WEB-INF/glassfish-web.xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE glassfish-web-app PUBLIC "-//GlassFish.org//DTD GlassFish Application Server 3.1 Servlet 3.0//EN" "http://glassfish.org/dtds/glassfish-web-app_3_0-1.dtd">
+<!--
+    Copyright (c) 1997, 2018 Oracle and/or its affiliates. All rights reserved.
+    
+    This program and the accompanying materials are made available under the
+    terms of the Eclipse Public License v. 2.0, which is available at
+    http://www.eclipse.org/legal/epl-2.0.
+
+    This Source Code may also be made available under the following Secondary
+    Licenses when the conditions for such availability set forth in the
+    Eclipse Public License v. 2.0 are satisfied: GNU General Public License,
+    version 2 with the GNU Classpath Exception, which is available at
+    https://www.gnu.org/software/classpath/license.html.
+
+    SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
+-->
+<glassfish-web-app error-url="">
+  <class-loader delegate="true"/>
+  <jsp-config>
+    <property name="keepgenerated" value="true">
+      <description>Keep a copy of the generated servlet class' java code.</description>
+    </property>
+  </jsp-config>
+</glassfish-web-app>
+</file>
+
+<file path="src/main/webapp/WEB-INF/web.xml">
+<?xml version="1.0" encoding="UTF-8"?>
+
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+	 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	 xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+	 version="4.0">
+    <session-config>
+        <session-timeout>
+            30
+        </session-timeout>
+    </session-config>
+    <!-- Servlet del Catálogo -->
+    <servlet>
+        <servlet-name>ProductoServlet</servlet-name>
+        <servlet-class>controlador.ProductoServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ProductoServlet</servlet-name>
+        <url-pattern>/catalogo</url-pattern>
+    </servlet-mapping>
+
+    <!-- Servlet del Empleado -->
+    <servlet>
+        <servlet-name>EmpleadoServlet</servlet-name>
+        <servlet-class>controlador.EmpleadoServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>EmpleadoServlet</servlet-name>
+        <url-pattern>/empleado</url-pattern>
+    </servlet-mapping>
+
+    <!-- Página por defecto al entrar a la raíz -->
+    <welcome-file-list>
+        <welcome-file>catalogo</welcome-file>
+    </welcome-file-list>
+</web-app>
+</file>
+
+<file path="src/main/java/conexion/conexion.java">
+package conexion;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+public class conexion {
+//MODIFICACION CONNECTIONS STRING
+ 
+    private static final String HOST = "aws-2-us-east-1.pooler.supabase.com";
+    private static final String PORT = "6543";
+    private static final String DB = "postgres";
+    private static final String USER = "postgres.vluhgwaaioqdewbbgxpy";
+    private static final String PASS = "perro90)0102";
+
+    private static final String URL = "jdbc:postgresql://" + HOST + ":" + PORT + "/" + DB + "?sslmode=require";
+
+    public static Connection getConexion() {
+        Connection con = null;
+        try {
+            Class.forName("org.postgresql.Driver");
+            con = DriverManager.getConnection(URL, USER, PASS);
+        } catch (ClassNotFoundException e) {
+            System.err.println("Error: Driver PostgreSQL no encontrado: " + e.getMessage());
+        } catch (SQLException e) {
+            System.err.println("Error al conectar a Supabase: " + e.getMessage());
+        }
+        return con;
+    
+    }
+       public static void main(String[] args) {
+        Connection test = getConexion();
+        if (test != null) {
+            System.out.println("¡CONEXIÓN EXITOSA CON SUPABASE!");
+            try { test.close(); } catch (SQLException ignored) {}
+        } else {
+            System.out.println("LA CONEXIÓN SIGUE FALLANDO (Revisa el error rojo arriba)");
+        }
+    }
+}
+</file>
+
+<file path="src/main/java/controlador/ProductoServlet.java">
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package controlador;
+
+import dao.ApartadoDAO;
+import dao.ProductoDAO;
+import modelo.Producto;
+import dao.TransaccionDAO;
+import modelo.Transaccion;
+import java.io.IOException;
+import java.util.List;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+@WebServlet(name = "ProductoServlet", urlPatterns = {"/catalogo"})
+public class ProductoServlet extends HttpServlet {
+
+    private final ProductoDAO productoDAO = new ProductoDAO();
+    private final ApartadoDAO apartadoDAO = new ApartadoDAO();
+    private final TransaccionDAO transaccionDAO = new TransaccionDAO();
+
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        // 1. Obtener la lista de productos desde Supabase usando el DAO
+        List<Producto> lista = productoDAO.listarTodos();
+
+        // 2. Adjuntar la lista a la petición para que el JSP la pueda leer
+        request.setAttribute("listaProductos", lista);
+
+        // 3. Reenviar la petición a la vista cliente.jsp
+        List<Transaccion> listaTransacciones = transaccionDAO.listarTodas();
+request.setAttribute("listaTransacciones", listaTransacciones);
+        request.getRequestDispatcher("cliente.jsp").forward(request, response);
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        String accion = request.getParameter("accion");
+
+        // Si el cliente envía el formulario para apartar un producto
+        if ("apartar".equals(accion)) {
+            String idProdStr = request.getParameter("id_producto");
+            String cliente = request.getParameter("cliente");
+
+            if (idProdStr != null && cliente != null && !cliente.trim().isEmpty()) {
+                int idProd = Integer.parseInt(idProdStr);
+                apartadoDAO.registrarApartado(idProd, cliente.trim());
+            }
+        }
+
+        // Redirigir de nuevo a la ruta /catalogo para recargar los datos limpios
+        response.sendRedirect("catalogo");
+    }
+}
+</file>
+
+<file path="src/main/java/dao/ProductoDAO.java">
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package dao;
+import conexion.conexion;
+import modelo.Producto;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+/**
+ *
+ * @author lolit
+ */
+public class ProductoDAO {
+
+public boolean insertarProducto(Producto p) {
+    String sql = "INSERT INTO productos (nombre, precio, categoria, stock) VALUES (?, ?, ?, ?)";
+    Connection con = conexion.getConexion();
+        if (con == null) {
+            return false;
+        }
+    try (Connection c = con;
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, p.getNombre());
+            ps.setDouble(2, p.getPrecio());
+            ps.setString(3, p.getCategoria());
+            ps.setInt(4, p.getStock());
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.err.println("Error en ProductoDAO.insertarProducto: " + e.getMessage());
+            return false;
+        }
+}
+
+public List<Producto> listarTodos() {
+    List<Producto> lista = new ArrayList<>();
+    String sql = "SELECT * FROM productos ORDER BY id ASC";
+
+    Connection con = conexion.getConexion();
+    if (con == null) {
+        System.err.println("No se pudo conectar a la base de datos.");
+        return lista; // Retorna lista vacía en vez de tumbar el servidor
+    }
+
+    try (PreparedStatement ps = con.prepareStatement(sql);
+         ResultSet rs = ps.executeQuery()) {
+
+        while (rs.next()) {
+            Producto p = new Producto(
+                rs.getInt("id"),
+                rs.getString("nombre"),
+                rs.getDouble("precio"),
+                rs.getString("categoria"),
+                rs.getInt("stock")
+            );
+            lista.add(p);
+        }
+    } catch (SQLException e) {
+        System.err.println("Error en ProductoDAO.listarTodos: " + e.getMessage());
+    } finally {
+        try { con.close(); } catch (SQLException ignored) {}
+    }
+    return lista;
+}   
+}
+</file>
+
+<file path="src/main/webapp/META-INF/context.xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<Context path="">
+    <Loader jakartaConverter="TOMCAT" />
+</Context>
+</file>
+
+<file path="nb-configuration.xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<project-shared-configuration>
+    <!--
+This file contains additional configuration written by modules in the NetBeans IDE.
+The configuration is intended to be shared among all the users of project and
+therefore it is assumed to be part of version control checkout.
+Without this configuration present, some functionality in the IDE may be limited or fail altogether.
+-->
+    <spellchecker-wordlist xmlns="http://www.netbeans.org/ns/spellchecker-wordlist/1">
+        <word>accion</word>
+    </spellchecker-wordlist>
+    <properties xmlns="http://www.netbeans.org/ns/maven-properties-data/1">
+        <!--
+Properties that influence various parts of the IDE, especially code formatting and the like. 
+You can copy and paste the single properties, into the pom.xml file and the IDE will pick them up.
+That way multiple projects can share the same settings (useful for formatting rules for example).
+Any value defined here will override the pom.xml file value but is only applicable to the current project.
+-->
+        <org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_j2eeVersion>1.8-web</org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_j2eeVersion>
+        <org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_deploy_2e_server>Tomcat</org-netbeans-modules-maven-j2ee.netbeans_2e_hint_2e_deploy_2e_server>
+        <org-netbeans-modules-maven-jaxws.rest_2e_config_2e_type>ide</org-netbeans-modules-maven-jaxws.rest_2e_config_2e_type>
+    </properties>
+</project-shared-configuration>
+</file>
+
+<file path="src/main/java/controlador/EmpleadoServlet.java">
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package controlador;
+
+import dao.ApartadoDAO;
+import dao.ProductoDAO;
+import dao.TransaccionDAO;
+import modelo.Apartado;
+import modelo.Producto;
+import modelo.Transaccion;
+import java.io.IOException;
+import java.util.List;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+
+@WebServlet(name = "EmpleadoServlet", urlPatterns = {"/empleado"})
+public class EmpleadoServlet extends HttpServlet {
+
+    private final ApartadoDAO apartadoDAO = new ApartadoDAO();
+    private final ProductoDAO productoDAO = new ProductoDAO();
+    private final TransaccionDAO transaccionDAO = new TransaccionDAO();
+
+    private static final String USER_DEFAULT = "admin";
+    private static final String PASS_DEFAULT = "1234";
+
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        HttpSession session = request.getSession();
+        if (Boolean.TRUE.equals(session.getAttribute("logueado"))) {
+            List<Apartado> lista = apartadoDAO.listarPendientes();
+            List<Transaccion> listaTransacciones = transaccionDAO.listarTodas();
+
+            request.setAttribute("listaApartados", lista);
+            request.setAttribute("listaTransacciones", listaTransacciones);
+        }
+        request.getRequestDispatcher("empleado.jsp").forward(request, response);
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        HttpSession session = request.getSession();
+        String accion = request.getParameter("accion");
+
+        if ("login".equals(accion)) {
+            String user = request.getParameter("usuario");
+            String pass = request.getParameter("password");
+            if (USER_DEFAULT.equals(user) && PASS_DEFAULT.equals(pass)) {
+                session.setAttribute("logueado", true);
+                session.setAttribute("usuarioNombre", user);
+            } else {
+                request.setAttribute("errorLogin", "Usuario o contraseña incorrectos");
+                request.getRequestDispatcher("empleado.jsp").forward(request, response);
+                return;
+            }
+        } else if ("logout".equals(accion)) {
+            session.invalidate();
+        }
+        if ("cobrar".equals(accion)) {
+            int idApartado = Integer.parseInt(request.getParameter("id_apartado"));
+            int idProducto = Integer.parseInt(request.getParameter("id_producto"));
+            apartadoDAO.cobrarApartado(idApartado, idProducto);
+        } else if ("crear_producto".equals(accion)) {
+            String nombre = request.getParameter("nombre");
+            double precio = Double.parseDouble(request.getParameter("precio"));
+            String categoria = request.getParameter("categoria");
+            int stock = Integer.parseInt(request.getParameter("stock"));
+
+            Producto nuevo = new Producto(0, nombre, precio, categoria, stock);
+            productoDAO.insertarProducto(nuevo);
+        } else if ("descargar_contabilidad".equals(accion)) {
+            String contenidoCSV = apartadoDAO.generarReporteContableCSV();
+            response.setContentType("text/csv; charset=UTF-8");
+            response.setHeader("Content-Disposition", "attachment; filename=\"reporte_contable_LC.csv\"");
+            response.getWriter().write(contenidoCSV);
+            return;
+        }
+        response.sendRedirect("empleado");
+    }
+}
+</file>
+
+<file path="src/main/webapp/cliente.jsp">
+<%-- 
+    Document   : Cliente
+    Created on : Oct 11, 2026, 8:04:58 PM
+    Author     : lolit
+--%>
+<%@page import="java.util.List, modelo.Producto, dao.ProductoDAO"%>
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Catálogo de Productos - Tienda</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; background-color: #f9f9f9; }
+        h2 { color: #333; }
+        table { border-collapse: collapse; width: 100%; max-width: 850px; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #007bff; color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        .agotado { color: #dc3545; font-weight: bold; }
+        .badge { background: #6c757d; color: white; padding: 4px 8px; border-radius: 4px; font-size: 0.85em; }
+        button { background-color: #28a745; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+        button:hover { background-color: #218838; }
+        input[type="text"] { padding: 5px; border: 1px solid #ccc; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div style="display: flex; justify-content: space-between; align-items: center; max-width: 850px; margin-bottom: 20px;">
+        <h2 style="margin: 0;">Catálogo de Stock Disponible</h2>
+        <a href="empleado" style="text-decoration: none; background-color: #343a40; color: white; padding: 8px 14px; border-radius: 4px; font-weight: bold; font-size: 0.9em;">
+            Acceso Empleados
+        </a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Precio</th>
+                <th>Categoría</th>
+                <th>Stock</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            <%
+                List<Producto> lista = (List<Producto>) request.getAttribute("listaProductos");
+                if (lista == null) lista = new ProductoDAO().listarTodos();
+
+                if (lista != null && !lista.isEmpty()) {
+                    for (Producto p : lista) {
+            %>
+            <tr>
+                <td><strong><%= p.getNombre() %></strong></td>
+                <td>$<%= String.format(java.util.Locale.US, "%.2f", p.getPrecio()) %></td>
+                <td><span class="badge"><%= p.getCategoria() %></span></td>
+                <td><%= p.getStock() %></td>
+                <td>
+                    <% if (p.tieneStock()) { %>
+                        <form action="catalogo" method="POST" style="display:flex; gap: 6px;">
+                            <input type="hidden" name="accion" value="apartar">
+                            <input type="hidden" name="id_producto" value="<%= p.getId() %>">
+                            <input type="text" name="cliente" placeholder="Tu nombre" required>
+                            <button type="submit">Apartar (30 min)</button>
+                        </form>
+                    <% } else { %>
+                        <span class="agotado">Agotado</span>
+                    <% } %>
+                </td>
+            </tr>
+            <%
+                    }
+                } else {
+            %>
+            <tr>
+                <td colspan="5" style="text-align:center;">No hay productos disponibles por el momento.</td>
+            </tr>
+            <%
+                }
+            %>
+        </tbody>
+    </table>
+</body>
+</html>
+</file>
+
+<file path="src/main/webapp/empleado.jsp">
+<%-- 
+    Document   : Empleado
+    Created on : Oct 11, 2026, 8:05:08 PM
+    Author     : lolit
+--%>
+<%@page import="java.util.List, java.text.SimpleDateFormat, modelo.Apartado, modelo.Transaccion, dao.TransaccionDAO"%>
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Panel de Empleado - Pedidos</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; background-color: #f9f9f9; }
+        h2 { color: #333; }
+        table { border-collapse: collapse; width: 100%; max-width: 950px; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #343a40; color: white; }
+        tr:nth-child(even) { background-color: #f8f9fa; }
+        .pagar-btn { background-color: #28a745; color: white; border: none; padding: 8px 14px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .pagar-btn:hover { background-color: #218838; }
+        .badge-cat { background: #17a2b8; color: white; padding: 3px 8px; border-radius: 3px; font-size: 0.85em; }
+    </style>
+</head>
+<body>
+    
+    <% Boolean logueado = (Boolean) session.getAttribute("logueado");
+    if (logueado == null || !logueado) {%>
+    <!-- PANTALLA DE LOGIN (Si no ha iniciado sesión) -->
+    <div class="login-box">
+        <h2 style="margin-top:0; text-align:center;">Acceso Empleados</h2>
+        <% if (request.getAttribute("errorLogin") != null) { %>
+            <p style="color: #dc3545; font-size: 0.9em; text-align: center; font-weight: bold;">
+                <%= request.getAttribute("errorLogin") %>
+            </p>
+        <% } %>
+        <form action="empleado" method="POST">
+            <input type="hidden" name="accion" value="login">
+            <label>Usuario:</label>
+            <input type="text" name="usuario" required placeholder="Ej. admin">
+            
+            <label>Contraseña:</label>
+            <input type="password" name="password" required placeholder="••••">
+            
+            <button type="submit" class="login-btn">Ingresar</button>
+        </form>
+        <div style="text-align:center; margin-top:15px;">
+            <a href="catalogo" style="text-decoration:none; color:#007bff; font-size:0.9em;">← Volver al Catálogo</a>
+        </div>
+    </div>
+        <% } else { %>
+    <!-- PANEL DE EMPLEADO (Si ya inició sesión) -->
+    <div style="display: flex; justify-content: space-between; align-items: center; max-width: 950px;">
+        <h2>Panel de Mostrador - Apartados Pendientes</h2>
+    </div>
+    <div style="display: flex; gap: 10px;">
+            <form action="empleado" method="POST" style="margin:0;">
+                <input type="hidden" name="accion" value="descargar_contabilidad">
+                <button type="submit" style="background:#198754; color:white; border:none; padding:7px 14px; border-radius:4px; cursor:pointer; font-weight:bold;">
+                    Descargar Reporte Contable
+                </button>
+            </form>
+            <form action="empleado" method="POST" style="margin:0;">
+                <input type="hidden" name="accion" value="logout">
+                <button type="submit" style="background:#dc3545; color:white; border:none; padding:7px 12px; border-radius:4px; cursor:pointer;">
+                    Cerrar Sesión
+                </button>
+            </form>
+        </div>
+  <hr style="margin: 20px 0 25px 0; border: 0; border-top: 1px solid #ddd;">
+
+    <div style="display: flex; justify-content: space-between; align-items: center; max-width: 950px;">
+        <h3>Registrar Nuevo Producto al Inventario</h3>
+        <a href="catalogo" style="text-decoration: none; color: #007bff; font-weight: bold;">← Volver al Catálogo</a>
+    </div>
+
+    <form action="empleado" method="POST" style="background: white; padding: 20px; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); max-width: 950px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) 120px; gap: 12px; align-items: end; margin-bottom: 25px;">
+        <input type="hidden" name="accion" value="crear_producto">
+        
+        <div>
+            <label style="display:block; font-size: 0.85em; font-weight: bold; margin-bottom: 4px;">Nombre:</label>
+            <input type="text" name="nombre" required placeholder="Ej. Cable HDMI 2m" style="width: 100%; padding: 7px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+        </div>
+
+        <div>
+            <label style="display:block; font-size: 0.85em; font-weight: bold; margin-bottom: 4px;">Precio ($):</label>
+            <input type="number" step="0.01" name="precio" required placeholder="0.00" style="width: 100%; padding: 7px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+        </div>
+
+        <div>
+            <label style="display:block; font-size: 0.85em; font-weight: bold; margin-bottom: 4px;">Categoría:</label>
+            <input type="text" name="categoria" required placeholder="Ej. Accesorios" style="width: 100%; padding: 7px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+        </div>
+
+        <div>
+            <label style="display:block; font-size: 0.85em; font-weight: bold; margin-bottom: 4px;">Stock Inicial:</label>
+            <input type="number" name="stock" required min="1" placeholder="Cantidad" style="width: 100%; padding: 7px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+        </div>
+
+        <div>
+            <button type="submit" style="width: 100%; background-color: #007bff; color: white; border: none; padding: 9px; border-radius: 4px; cursor: pointer; font-weight: bold;">
+                Guardar
+            </button>
+        </div>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Producto</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+                <th>Stock Actual</th>
+                <th>Hora Límite</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            <%
+                List<Apartado> lista = (List<Apartado>) request.getAttribute("listaApartados");
+                if (lista != null && !lista.isEmpty()) {
+                    for (Apartado a : lista) {
+            %>
+            <tr>
+                <td><%= a.getId() %></td>
+                <td><strong><%= a.getNombreCliente() %></strong></td>
+                <td><%= a.getProducto().getNombre() %></td>
+                <td><span class="badge-cat"><%= a.getProducto().getCategoria() %></span></td>
+                <td>$<%= String.format(java.util.Locale.US, "%.2f", a.getProducto().getPrecio()) %></td>
+                <td><%= a.getProducto().getStock() %></td>
+                <td><%= a.getFechaLimite() %></td>
+                <td>
+                    <form action="empleado" method="POST">
+                        <input type="hidden" name="accion" value="cobrar">
+                        <input type="hidden" name="id_apartado" value="<%= a.getId() %>">
+                        <input type="hidden" name="id_producto" value="<%= a.getProducto().getId() %>">
+                        <button class="pagar-btn" type="submit">Cobrar y Descontar</button>
+                    </form>
+                </td>
+            </tr>
+            <%
+                    }
+                } else {
+            %>
+            <tr>
+                <td colspan="8" style="text-align:center;">No hay apartados pendientes por cobrar.</td>
+            </tr>
+            <%
+                }
+            %>
+        </tbody>
+    </table>
+
+    <!-- EXTRA: Historial General de Transacciones -->
+    <hr style="margin: 30px 0 20px 0; border: 0; border-top: 1px solid #ddd; max-width: 950px;">
+    <h3 style="max-width: 950px;">Historial General de Transacciones</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="background-color: #007bff;">Usuario</th>
+                <th style="background-color: #007bff;">Producto</th>
+                <th style="background-color: #007bff;">Cantidad</th>
+                <th style="background-color: #007bff;">Total</th>
+                <th style="background-color: #007bff;">Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            <%
+                List<Transaccion> listaTransacciones = (List<Transaccion>) request.getAttribute("listaTransacciones");
+                if (listaTransacciones == null) listaTransacciones = new TransaccionDAO().listarTodas();
+                SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm");
+
+                if (listaTransacciones != null && !listaTransacciones.isEmpty()) {
+                    for (Transaccion t : listaTransacciones) {
+            %>
+            <tr>
+                <td><strong><%= t.getUsuario() %></strong></td>
+                <td><%= t.getNombreProducto() %></td>
+                <td><%= t.getCantidad() %></td>
+                <td>$<%= String.format(java.util.Locale.US, "%.2f", t.getTotal()) %></td>
+                <td><%= (t.getFecha() != null) ? sdf.format(t.getFecha()) : "-" %></td>
+            </tr>
+            <%
+                    }
+                } else {
+            %>
+            <tr>
+                <td colspan="5" style="text-align:center;">No hay transacciones registradas por el momento.</td>
+            </tr>
+            <%
+                }
+            %>
+        </tbody>
+    </table>
+<% } %>
+
+</body>
+</html>
+</file>
+
+<file path="src/main/java/dao/ApartadoDAO.java">
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package dao;
+import conexion.conexion;
+import modelo.Apartado;
+import modelo.Producto;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+/**
+ *
+ * @author lolit
+ */
+public class ApartadoDAO {
+    public boolean registrarApartado(int idProducto, String nombreCliente) {
+        String sql = "INSERT INTO apartados (id_producto, nombre_cliente, fecha_limite) "
+                   + "VALUES (?, ?, CURRENT_TIMESTAMP + INTERVAL '30 minutes')";
+        Connection con = conexion.getConexion();
+        if (con == null) {
+            return false;
+        }
+        
+
+        try (Connection c = con;
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setInt(1, idProducto);
+            ps.setString(2, nombreCliente);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.err.println("Error en ApartadoDAO.registrarApartado: " + e.getMessage());
+            return false;
+        }
+    
+    }
+/*
+    public List<Apartado> listarPendientes() {
+        List<Apartado> lista = new ArrayList<>();
+        String sql = "SELECT a.id AS id_apartado, a.id_producto, a.nombre_cliente, a.fecha_limite, a.estado, "
+                   + "p.nombre AS prod_nombre, p.precio AS prod_precio, p.categoria AS prod_cat, p.stock AS prod_stock "
+                   + "FROM apartados a "
+                   + "JOIN productos p ON a.id_producto = p.id "
+                   + "WHERE a.estado = 'PENDIENTE' AND a.fecha_limite > CURRENT_TIMESTAMP "
+                   + "ORDER BY a.fecha_limite ASC";
+        
+
+        try (Connection con = conexion.getConexion();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                Producto prod = new Producto(
+                    rs.getInt("id_producto"),
+                    rs.getString("prod_nombre"),
+                    rs.getDouble("prod_precio"),
+                    rs.getString("prod_cat"),
+                    rs.getInt("prod_stock")
+                );
+
+                Apartado ap = new Apartado();
+                ap.setId(rs.getInt("id_apartado"));
+                ap.setProducto(prod);
+                ap.setNombreCliente(rs.getString("nombre_cliente"));
+                ap.setFechaLimite(rs.getTimestamp("fecha_limite"));
+                ap.setEstado(rs.getString("estado"));
+
+                lista.add(ap);
+            }
+        } catch (SQLException e) {
+            System.err.println("Error en ApartadoDAO.listarPendientes: " + e.getMessage());
+        }
+        return lista;
+    }
+*/
+    public List<Apartado> listarPendientes() {
+        List<Apartado> lista = new ArrayList<>();
+        String sql = "SELECT a.id AS id_apartado, a.id_producto, a.nombre_cliente, a.fecha_limite, a.estado, "
+                   + "p.nombre AS prod_nombre, p.precio AS prod_precio, p.categoria AS prod_cat, p.stock AS prod_stock "
+                   + "FROM apartados a "
+                   + "JOIN productos p ON a.id_producto = p.id "
+                   + "WHERE a.estado = 'PENDIENTE' AND a.fecha_limite > CURRENT_TIMESTAMP "
+                   + "ORDER BY a.fecha_limite ASC";
+
+        Connection con = conexion.getConexion();
+        if (con == null) {
+            System.err.println("No se pudo conectar a la base de datos en ApartadoDAO.listarPendientes.");
+            return lista;
+        }
+
+        try (PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                Producto prod = new Producto(
+                    rs.getInt("id_producto"),
+                    rs.getString("prod_nombre"),
+                    rs.getDouble("prod_precio"),
+                    rs.getString("prod_cat"),
+                    rs.getInt("prod_stock")
+                );
+
+                Apartado ap = new Apartado();
+                ap.setId(rs.getInt("id_apartado"));
+                ap.setProducto(prod);
+                ap.setNombreCliente(rs.getString("nombre_cliente"));
+                ap.setFechaLimite(rs.getTimestamp("fecha_limite"));
+                ap.setEstado(rs.getString("estado"));
+
+                lista.add(ap);
+            }
+        } catch (SQLException e) {
+            System.err.println("Error en ApartadoDAO.listarPendientes: " + e.getMessage());
+        } finally {
+            try { con.close(); } catch (SQLException ignored) {}
+        }
+        return lista;
+    }
+    
+    
+   public boolean cobrarApartado(int idApartado, int idProducto) {
+        String sqlApartado = "UPDATE apartados SET estado = 'PAGADO' WHERE id = ?";
+        String sqlStock = "UPDATE productos SET stock = stock - 1 WHERE id = ?";
+        String sqlTransaccion = "INSERT INTO transacciones (usuario, id_producto, cantidad, total) "
+                              + "SELECT a.nombre_cliente, a.id_producto, 1, p.precio "
+                              + "FROM apartados a "
+                              + "INNER JOIN productos p ON a.id_producto = p.id "
+                              + "WHERE a.id = ?";
+
+        Connection con = null;
+        try {
+            con = conexion.getConexion();
+            if (con == null) {
+                return false;
+            }
+            con.setAutoCommit(false);
+
+            try (PreparedStatement ps1 = con.prepareStatement(sqlApartado);
+                 PreparedStatement ps2 = con.prepareStatement(sqlStock);
+                 PreparedStatement ps3 = con.prepareStatement(sqlTransaccion)) {
+
+                ps1.setInt(1, idApartado);
+                ps1.executeUpdate();
+
+                ps2.setInt(1, idProducto);
+                ps2.executeUpdate();
+
+                ps3.setInt(1, idApartado);
+                ps3.executeUpdate();
+
+                con.commit();
+                return true;
+            } catch (SQLException ex) {
+                con.rollback();
+                throw ex;
+            }
+        } catch (SQLException e) {
+            System.err.println("Error en ApartadoDAO.cobrarApartado: " + e.getMessage());
+            return false;
+        } finally {
+            if (con != null) {
+                try { con.close(); } catch (SQLException ignored) {}
+            }
+        }
+    }
+   public String generarReporteContableCSV() {
+        String texto = "RESUMEN FINANCIERO - COMERCIALIZADORA L.C.\n";
+        texto += "Ingresos Ventas,Costo de Ventas,Utilidad Bruta,Valor Almacen (Costo),Valor Almacen (Venta)\n";
+
+        Connection con = conexion.getConexion();
+        if (con == null) {
+            return "Sin conexion a la base de datos";
+        }
+
+        try (Connection c = con) {
+            // 1. Leer el resumen financiero
+            PreparedStatement ps1 = c.prepareStatement("SELECT * FROM vista_resumen_contable");
+            ResultSet rs1 = ps1.executeQuery();
+            if (rs1.next()) {
+                texto += rs1.getDouble("ingresos_ventas") + ","
+                       + rs1.getDouble("costo_de_ventas") + ","
+                       + rs1.getDouble("utilidad_bruta") + ","
+                       + rs1.getDouble("valor_almacen_costo") + ","
+                       + rs1.getDouble("valor_almacen_venta") + "\n\n";
+            }
+
+            // 2. Leer las pólizas de ingresos
+            texto += "POLIZA DE INGRESOS Y SALIDA DE ALMACEN\n";
+            texto += "Folio,Fecha,Concepto,Cargo Caja,Abono Ventas,Cargo Costo,Abono Almacen,Ganancia\n";
+
+            PreparedStatement ps2 = c.prepareStatement("SELECT * FROM vista_polizas_ingresos");
+            ResultSet rs2 = ps2.executeQuery();
+            while (rs2.next()) {
+                texto += rs2.getString("folio_poliza") + ","
+                       + rs2.getTimestamp("fecha") + ","
+                       + rs2.getString("concepto").replace(",", " ") + ","
+                       + rs2.getDouble("cargo_caja_bancos") + ","
+                       + rs2.getDouble("abono_ventas") + ","
+                       + rs2.getDouble("cargo_costo_ventas") + ","
+                       + rs2.getDouble("abono_almacen") + ","
+                       + rs2.getDouble("ganancia_neta") + "\n";
+            }
+        } catch (SQLException e) {
+            System.err.println("Error al generar reporte: " + e.getMessage());
+        }
+
+        return texto;
+    }
+}
+</file>
+
+</files>
