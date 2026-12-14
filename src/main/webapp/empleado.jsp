@@ -73,25 +73,28 @@
         <h3>Registrar Nuevo Producto al Inventario</h3>
         <a href="catalogo" style="text-decoration: none; color: #007bff; font-weight: bold;">← Volver al Catálogo</a>
     </div>
-
-    <form action="empleado" method="POST" style="background: white; padding: 20px; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); max-width: 950px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) 120px; gap: 12px; align-items: end; margin-bottom: 25px;">
-        <input type="hidden" name="accion" value="crear_producto">
+<!-- El formulario envía los datos vía POST hacia EmpleadoServlet (/empleado) -->
+<form action="empleado" method="POST" style="background: white; padding: 20px; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); max-width: 950px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; align-items: end; margin-bottom: 25px;">
+        <!-- Campo oculto que indica al Servlet qué operación ejecutar -->
+        <input type="hidden" name="accion" value="crear_producto"><!-- Nombre del artículo -->
         
         <div>
             <label style="display:block; font-size: 0.85em; font-weight: bold; margin-bottom: 4px;">Nombre:</label>
             <input type="text" name="nombre" required placeholder="Ej. Cable HDMI 2m" style="width: 100%; padding: 7px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
         </div>
 
+        <!-- Precio unitario -->
         <div>
             <label style="display:block; font-size: 0.85em; font-weight: bold; margin-bottom: 4px;">Precio ($):</label>
             <input type="number" step="0.01" name="precio" required placeholder="0.00" style="width: 100%; padding: 7px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
         </div>
 
+        <!-- Categoría en almacén -->
         <div>
             <label style="display:block; font-size: 0.85em; font-weight: bold; margin-bottom: 4px;">Categoría:</label>
             <input type="text" name="categoria" required placeholder="Ej. Accesorios" style="width: 100%; padding: 7px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
         </div>
-
+<!-- Cantidad disponible -->
         <div>
             <label style="display:block; font-size: 0.85em; font-weight: bold; margin-bottom: 4px;">Stock Inicial:</label>
             <input type="number" name="stock" required min="1" placeholder="Cantidad" style="width: 100%; padding: 7px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">

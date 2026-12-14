@@ -13,21 +13,24 @@ import java.util.List;
  * @author lolit
  */
 public class ProductoDAO {
-
+// Consulta SQL parametrizada para prevenir ataques de Inyección SQL
 public boolean insertarProducto(Producto p) {
     String sql = "INSERT INTO productos (nombre, precio, categoria, stock) VALUES (?, ?, ?, ?)";
     Connection con = conexion.getConexion();
+    // Evita NullPointerException si falla la red
         if (con == null) {
             return false;
         }
+        // try-with-resources cierra automáticamente Connection y PreparedStatement
     try (Connection c = con;
              PreparedStatement ps = c.prepareStatement(sql)) {
-            ps.setString(1, p.getNombre());
-            ps.setDouble(2, p.getPrecio());
-            ps.setString(3, p.getCategoria());
-            ps.setInt(4, p.getStock());
-            return ps.executeUpdate() > 0;
-        } catch (SQLException e) {
+        ps.setString(1, p.getNombre());     // Asigna nombre del producto
+        ps.setDouble(2, p.getPrecio());     // Asigna precio unitario
+        ps.setString(3, p.getCategoria());  // Asigna categoría
+        ps.setInt(4, p.getStock());         // Asigna cantidad inicial en almacén
+        return ps.executeUpdate() > 0;      // Retorna true si se insertó la fila
+    } catch (SQLException e) {
+
             System.err.println("Error en ProductoDAO.insertarProducto: " + e.getMessage());
             return false;
         }

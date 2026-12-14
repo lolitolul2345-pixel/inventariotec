@@ -127,12 +127,13 @@ public class ApartadoDAO {
         }
     }
    public String generarReporteContableCSV() {
+       // Encabezados de la primera sección del archivo CSV separados por comas
         String texto = "RESUMEN FINANCIERO - COMERCIALIZADORA L.C.\n";
         texto += "Ingresos Ventas,Costo de Ventas,Utilidad Bruta,Valor Almacen (Costo),Valor Almacen (Venta)\n";
 
         Connection con = conexion.getConexion();
         if (con == null) {
-            return "Sin conexion a la base de datos";
+            return "Sin conexion a la base de datos"; // Validación ante fallo de conexión
         }
 
         try (Connection c = con) {
@@ -167,6 +168,6 @@ public class ApartadoDAO {
             System.err.println("Error al generar reporte: " + e.getMessage());
         }
 
-        return texto;
+        return texto; // Devuelve el archivo completo listo para escribirse en response.getWriter()
     }
 }

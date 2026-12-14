@@ -48,7 +48,7 @@ public class EmpleadoServlet extends HttpServlet {
             throws ServletException, IOException {
         HttpSession session = request.getSession();
         String accion = request.getParameter("accion");
-
+ // 1. Se leen los parámetros enviados desde el formulario de empleado.jsp
         if ("login".equals(accion)) {
             String user = request.getParameter("usuario");
             String pass = request.getParameter("password");
@@ -68,20 +68,34 @@ public class EmpleadoServlet extends HttpServlet {
             int idProducto = Integer.parseInt(request.getParameter("id_producto"));
             apartadoDAO.cobrarApartado(idApartado, idProducto);
         } else if ("crear_producto".equals(accion)) {
+            // 1. Se leen los parámetros enviados desde el formulario de empleado.jsp
             String nombre = request.getParameter("nombre");
             double precio = Double.parseDouble(request.getParameter("precio"));
             String categoria = request.getParameter("categoria");
             int stock = Integer.parseInt(request.getParameter("stock"));
+            
+// 2. Se instancia el JavaBean Producto (el ID 0 lo autogenera la BD)
 
             Producto nuevo = new Producto(0, nombre, precio, categoria, stock);
+            // 3. Se delega la inserción al DAO para mantener separado el acceso a datos
             productoDAO.insertarProducto(nuevo);
         } else if ("descargar_contabilidad".equals(accion)) {
-            String contenidoCSV = apartadoDAO.generarReporteContableCSV();
-            response.setContentType("text/csv; charset=UTF-8");
-            response.setHeader("Content-Disposition", "attachment; filename=\"reporte_contable_LC.csv\"");
-            response.getWriter().write(contenidoCSV);
-            return;
-        }
+    // 1. Solicita al DAO el contenido completo del archivo CSV como cadena de texto
+    String contenidoCSV = apartadoDAO.generarReporteContableCSV();
+
+    // 2. Define el tipo MIME como text/csv y codificación UTF-8 para acentos
+    response.setContentType("text/csv; charset=UTF-8");
+
+    // 3. Configura la cabecera Content-Disposition para forzar descarga de archivo
+    response.setHeader("Content-Disposition", "attachment; filename=\"reporte_contable_LC.csv\"");
+
+    // 4. Obtiene el flujo PrintWriter de la respuesta y escribe el contenido del archivo
+    response.getWriter().write(contenidoCSV);
+
+    // 5. Finaliza la ejecución para no redirigir ni mezclar HTML dentro del archivo CSV
+    return;
+}
+        // Patrón Post-Redirect-Get: redirige a /empleado para evitar envíos duplicados
         response.sendRedirect("empleado");
     }
 }
