@@ -34,10 +34,10 @@ public class EmpleadoServlet extends HttpServlet {
             throws ServletException, IOException {
         HttpSession session = request.getSession();
         if (Boolean.TRUE.equals(session.getAttribute("logueado"))) {
-            List<Apartado> lista = apartadoDAO.listarPendientes();
-            List<Transaccion> listaTransacciones = transaccionDAO.listarTodas();
+            List<Apartado> lista = apartadoDAO.listarPendientes();//Apartados por cobrar
+            List<Transaccion> listaTransacciones = transaccionDAO.listarTodas();//Historial
 
-            request.setAttribute("listaApartados", lista);
+            request.setAttribute("listaApartados", lista);//Se envia a empleado.jsp
             request.setAttribute("listaTransacciones", listaTransacciones);
         }
         request.getRequestDispatcher("empleado.jsp").forward(request, response);

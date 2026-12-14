@@ -34,33 +34,33 @@ public boolean insertarProducto(Producto p) {
 }
 
 public List<Producto> listarTodos() {
-    List<Producto> lista = new ArrayList<>();
+    List<Producto> lista = new ArrayList<>(); //Se crea la lista vacia
     String sql = "SELECT * FROM productos ORDER BY id ASC";
 
     Connection con = conexion.getConexion();
     if (con == null) {
         System.err.println("No se pudo conectar a la base de datos.");
-        return lista; // Retorna lista vacía en vez de tumbar el servidor
+        return lista; // Se devuelve la lista vacía para evitar errores
     }
 
     try (PreparedStatement ps = con.prepareStatement(sql);
          ResultSet rs = ps.executeQuery()) {
 
-        while (rs.next()) {
-            Producto p = new Producto(
+        while (rs.next()) { //Recorre cada fila del resultado
+            Producto p = new Producto(//Crea un objeto con los datos de la fila
                 rs.getInt("id"),
                 rs.getString("nombre"),
                 rs.getDouble("precio"),
                 rs.getString("categoria"),
                 rs.getInt("stock")
             );
-            lista.add(p);
+            lista.add(p); //Agrega el producto al final de la lista
         }
     } catch (SQLException e) {
         System.err.println("Error en ProductoDAO.listarTodos: " + e.getMessage());
     } finally {
         try { con.close(); } catch (SQLException ignored) {}
     }
-    return lista;
+    return lista; //entrega la lista completa
 }   
 }

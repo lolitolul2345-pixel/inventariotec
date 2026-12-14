@@ -34,47 +34,10 @@ public class ApartadoDAO {
         }
     
     }
-/*
+
     public List<Apartado> listarPendientes() {
-        List<Apartado> lista = new ArrayList<>();
-        String sql = "SELECT a.id AS id_apartado, a.id_producto, a.nombre_cliente, a.fecha_limite, a.estado, "
-                   + "p.nombre AS prod_nombre, p.precio AS prod_precio, p.categoria AS prod_cat, p.stock AS prod_stock "
-                   + "FROM apartados a "
-                   + "JOIN productos p ON a.id_producto = p.id "
-                   + "WHERE a.estado = 'PENDIENTE' AND a.fecha_limite > CURRENT_TIMESTAMP "
-                   + "ORDER BY a.fecha_limite ASC";
-        
-
-        try (Connection con = conexion.getConexion();
-             PreparedStatement ps = con.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
-
-            while (rs.next()) {
-                Producto prod = new Producto(
-                    rs.getInt("id_producto"),
-                    rs.getString("prod_nombre"),
-                    rs.getDouble("prod_precio"),
-                    rs.getString("prod_cat"),
-                    rs.getInt("prod_stock")
-                );
-
-                Apartado ap = new Apartado();
-                ap.setId(rs.getInt("id_apartado"));
-                ap.setProducto(prod);
-                ap.setNombreCliente(rs.getString("nombre_cliente"));
-                ap.setFechaLimite(rs.getTimestamp("fecha_limite"));
-                ap.setEstado(rs.getString("estado"));
-
-                lista.add(ap);
-            }
-        } catch (SQLException e) {
-            System.err.println("Error en ApartadoDAO.listarPendientes: " + e.getMessage());
-        }
-        return lista;
-    }
-*/
-    public List<Apartado> listarPendientes() {
-        List<Apartado> lista = new ArrayList<>();
+        List<Apartado> lista = new ArrayList<>(); //lista vacía de apastados
+        //...consulta SQL y conexión...
         String sql = "SELECT a.id AS id_apartado, a.id_producto, a.nombre_cliente, a.fecha_limite, a.estado, "
                    + "p.nombre AS prod_nombre, p.precio AS prod_precio, p.categoria AS prod_cat, p.stock AS prod_stock "
                    + "FROM apartados a "
@@ -91,8 +54,8 @@ public class ApartadoDAO {
         try (PreparedStatement ps = con.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 
-            while (rs.next()) {
-                Producto prod = new Producto(
+            while (rs.next()) { //Una vuelta por cada apartado
+                Producto prod = new Producto( //Producto que se apartó
                     rs.getInt("id_producto"),
                     rs.getString("prod_nombre"),
                     rs.getDouble("prod_precio"),
@@ -102,12 +65,12 @@ public class ApartadoDAO {
 
                 Apartado ap = new Apartado();
                 ap.setId(rs.getInt("id_apartado"));
-                ap.setProducto(prod);
+                ap.setProducto(prod); //Se une el producto con su apartado
                 ap.setNombreCliente(rs.getString("nombre_cliente"));
                 ap.setFechaLimite(rs.getTimestamp("fecha_limite"));
                 ap.setEstado(rs.getString("estado"));
 
-                lista.add(ap);
+                lista.add(ap); //Guarda el apartado en la lista
             }
         } catch (SQLException e) {
             System.err.println("Error en ApartadoDAO.listarPendientes: " + e.getMessage());

@@ -11,8 +11,9 @@ import java.util.List;
 
 public class TransaccionDAO {
 
-    public List<Transaccion> listarTodas() {
-        List<Transaccion> lista = new ArrayList<>();
+    public List<Transaccion> listarTodas() { 
+        List<Transaccion> lista = new ArrayList<>();//Lista vacía del historial
+        //Consulta SQL con ORDER BY t.fecha DESC ...
         String sql = "SELECT t.id, t.usuario, t.id_producto, p.nombre AS nombre_producto, "
                    + "t.cantidad, t.total, t.fecha "
                    + "FROM transacciones t "
@@ -28,7 +29,7 @@ public class TransaccionDAO {
         try (PreparedStatement ps = con.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 
-            while (rs.next()) {
+            while (rs.next()) { //REcorrelas ventas encontradas
                 Transaccion t = new Transaccion();
                 t.setId(rs.getInt("id"));
                 t.setUsuario(rs.getString("usuario"));
@@ -37,7 +38,7 @@ public class TransaccionDAO {
                 t.setCantidad(rs.getInt("cantidad"));
                 t.setTotal(rs.getDouble("total"));
                 t.setFecha(rs.getTimestamp("fecha"));
-                lista.add(t);
+                lista.add(t); //agrega la venta a la lista
             }
         } catch (SQLException e) {
             System.err.println("Error en TransaccionDAO.listarTodas: " + e.getMessage());

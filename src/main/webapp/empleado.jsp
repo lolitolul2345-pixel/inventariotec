@@ -120,8 +120,8 @@
         <tbody>
             <%
                 List<Apartado> lista = (List<Apartado>) request.getAttribute("listaApartados");
-                if (lista != null && !lista.isEmpty()) {
-                    for (Apartado a : lista) {
+                if (lista != null && !lista.isEmpty()) { <!--Verifica que haya pendientes   -->
+                    for (Apartado a : lista) { <!--recorre cada apartado-->
             %>
             <tr>
                 <td><%= a.getId() %></td>
@@ -171,10 +171,10 @@
             <%
                 List<Transaccion> listaTransacciones = (List<Transaccion>) request.getAttribute("listaTransacciones");
                 if (listaTransacciones == null) listaTransacciones = new TransaccionDAO().listarTodas();
-                SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm");
+                SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm");<!--Formato de fecha-->
 
                 if (listaTransacciones != null && !listaTransacciones.isEmpty()) {
-                    for (Transaccion t : listaTransacciones) {
+                    for (Transaccion t : listaTransacciones) { <!--Recorre cada venta-->
             %>
             <tr>
                 <td><strong><%= t.getUsuario() %></strong></td>
